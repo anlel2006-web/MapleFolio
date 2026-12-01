@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MapleFolio Tools</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#0f2038;--mute:#5a6b85;--line:#e1e8f2;--lake:#1e6bd6;--deep:#0c3a80;--tint:#eaf2fd;--c1:#1e6bd6;--c2:#e0a526;--c3:#d6455d;--c4:#17916a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a1429;--card:#111e3a;--ink:#edf2fa;--mute:#9bb0d0;--line:#223559;--lake:#5ea3ff;--deep:#07142e;--tint:#16284d;--c1:#5ea3ff;--c2:#f0b93a;--c3:#ff6b82;--c4:#35c995}}
+*{box-sizing:border-box}html{scroll-padding-top:70px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--deep);color:#fff}.hd{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:12px}.hd b{font-size:20px;letter-spacing:-.01em}.hd span{margin-left:auto;font-size:13px;opacity:.75}
+.app{max-width:1180px;margin:0 auto;padding:22px 20px 70px;display:grid;grid-template-columns:230px 1fr;gap:28px}
+nav{position:sticky;top:16px;align-self:start}nav h3{font-size:12px;font-weight:600;color:var(--mute);margin:0 0 8px 12px}
+nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:500 15px inherit;padding:10px 12px;border-radius:10px;cursor:pointer;min-height:44px}
+nav button:hover{background:var(--tint)}nav button.on{background:var(--lake);color:#fff}nav button.off{color:var(--mute);cursor:default}nav small{margin-left:auto;font-size:11px;opacity:.7}
+h1{font-size:30px;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}.lead{color:var(--mute);margin:0 0 20px;max-width:60ch}
+.grid{display:grid;grid-template-columns:minmax(280px,.8fr) 1.4fr;gap:20px;align-items:start}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.f{margin-bottom:14px}.f:last-child{margin-bottom:0}.fl{display:block;font-size:14px;font-weight:500}.fl label{display:block;margin-bottom:6px}
+.box{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;padding:0 12px;height:42px;background:var(--bg);width:190px;max-width:100%}.box:focus-within{border-color:var(--lake);box-shadow:0 0 0 3px var(--tint)}
+.box input{width:100%;border:0;background:none;color:var(--ink);font:600 15px inherit;padding:0;text-align:left;outline:0}.box i{font-style:normal;color:var(--mute);font-size:13px;margin:0 4px}
+input[type=range]{width:100%;accent-color:var(--lake);height:28px;margin:0}
+.res .hero{padding-bottom:18px;border-bottom:1px solid var(--line)}.hero p{margin:0;color:var(--mute);font-size:14px}.hero strong{display:block;font-size:46px;line-height:1.1;letter-spacing:-.025em;color:var(--lake);margin:2px 0 8px}.hero em{font-style:normal;font-size:15px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 20px}.st div{padding:0 14px;border-left:1px solid var(--line)}.st div:first-child{padding-left:0;border:0}.st small{display:block;color:var(--mute);font-size:12.5px}.st b{font-size:18px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-bottom:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+svg.ch{width:100%;height:auto;display:block}svg text{fill:var(--mute);font:12px "IBM Plex Sans",sans-serif}
+.pb{height:18px;border-radius:9px;background:var(--line);overflow:hidden;margin:12px 0}.pb i{display:block;height:100%;background:var(--c4);border-radius:9px;transition:width .3s}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px;font-size:13.5px;color:var(--mute)}summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.foot{margin-top:26px;font-size:12.5px;color:var(--mute);max-width:80ch}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--lake);outline-offset:2px}.box input:focus-visible{outline:0}
+@media(max-width:900px){.app{grid-template-columns:1fr;gap:12px}nav{position:static;display:flex;gap:6px;overflow-x:auto}nav h3{display:none}nav button{width:auto;flex:none;border:1px solid var(--line);border-radius:999px;white-space:nowrap}nav small{display:none}h1{font-size:25px}}@media(max-width:640px){.grid{grid-template-columns:1fr}.hero strong{font-size:38px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="hd"><svg width="30" height="30" viewBox="0 0 40 40"><path d="M20 3l4 8 6-3-2 10 7-2-5 8 3 2-10 3v7h-2v-7L11 29l3-2-5-8 7 2-2-10 6 3z" fill="#fff"/></svg><b>MapleFolio</b><span>maplefolio.net</span></div></header>
+<div class="app"><nav id="nav" aria-label="Tools"><h3>Calculators</h3></nav><main><h1 id="t"></h1><p class="lead" id="s"></p><div class="grid"><section class="pane" id="in" aria-label="Inputs"></section><section class="pane res" id="out" aria-live="polite"></section></div>
+<p class="foot">MapleFolio tools are educational estimates, not financial advice. Results use the assumptions shown and real life will differ. Tax-related tools will cite CRA and Finance Canada figures with the year.</p></main></div>
+<script>
+const $=n=>n.toLocaleString('en-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0}),K=n=>n>=1e6?'$'+(n/1e6).toFixed(1)+'M':n>=1e3?'$'+Math.round(n/1e3)+'K':'$'+Math.round(n);
+const mr=a=>Math.pow(1+a/200,1/6)-1,pmt=(P,a,y)=>{const r=mr(a),n=y*12;return r?P*r/(1-Math.pow(1+r,-n)):P/n},bal=(P,a,y,k)=>{const r=mr(a),p=pmt(P,a,y);return r?P*Math.pow(1+r,k)-p*(Math.pow(1+r,k)-1)/r:P-p*k};
+const yrs=m=>{const y=Math.floor(m/12),r=m%12;return(y?y+' yr ':'')+(r?r+' mo':'')||'0 mo'};
+function line(S,xl,xs){const W=640,Hh=260,L=52,B=28,mx=Math.max(...S.flatMap(s=>s.p),1),n=S[0].p.length-1||1,X=i=>L+i/n*(W-L-10),Y=v=>Hh-B-v/mx*(Hh-B-12);
+let g='';for(let i=0;i<=4;i++){const v=mx*i/4;g+=`<line x1="${L}" x2="${W-10}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--line)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${K(v)}</text>`}
+[0,.5,1].forEach(f=>g+=`<text x="${X(f*n)}" y="${Hh-6}" text-anchor="${f?f<1?'middle':'end':'start'}">${xl(Math.round(f*n))}</text>`);
+return`<div class="lg">${S.map(s=>`<span><i style="background:var(${s.c})"></i>${s.n}</span>`).join('')}</div><svg class="ch" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${xs}">${g}${S.map(s=>`<polyline fill="none" style="stroke:var(${s.c})" stroke-width="3" stroke-linejoin="round" points="${s.p.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>`).join('')}</svg>`}
+function stack(rows){const mx=Math.max(...rows.map(r=>r.a+r.b));return`<div class="lg"><span><i style="background:var(--c1)"></i>Price</span><span><i style="background:var(--c3)"></i>Interest</span></div>`+rows.map(r=>`<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${r.n}</span><b>${$(r.a+r.b)}</b></div><div style="display:flex;height:22px;border-radius:6px;overflow:hidden;margin-top:4px;width:${(r.a+r.b)/mx*100}%"><i style="width:${r.a/(r.a+r.b)*100}%;background:var(--c1)"></i><i style="flex:1;background:var(--c3)"></i></div></div>`).join('')}
+function donut(a,b){const t=a+b,C=2*Math.PI*60,da=a/t*C;return`<div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap"><svg width="170" height="170" viewBox="0 0 160 160" role="img" aria-label="Principal vs interest"><circle cx="80" cy="80" r="60" fill="none" style="stroke:var(--c3)" stroke-width="22"/><circle cx="80" cy="80" r="60" fill="none" style="stroke:var(--c1)" stroke-width="22" stroke-dasharray="${da} ${C}" transform="rotate(-90 80 80)"/></svg><div class="lg" style="flex-direction:column;font-size:14px"><span><i style="background:var(--c1)"></i>Loan you borrow ${$(a)}</span><span><i style="background:var(--c3)"></i>Interest you pay ${$(b)}</span></div></div>`}
+const T=[
+{n:'🏠',nm:'Mortgage',t:'Mortgage payment',s:'See your monthly payment and how much of what you repay is interest.',f:[['price','Home price',760000,'$',100000,30000000,10000],['down','Down payment',20,'%',5,50,1],['rate','Mortgage rate',4.5,'%',1,10,.05],['y','Amortization',25,'yrs',5,30,5],['inc','Household income (before tax)',150000,'$',30000,1000000,5000]],
+run:v=>{const P=v.price*(1-v.down/100),p=pmt(P,v.rate,v.y),ti=p*v.y*12-P;return{h:['Monthly payment',$(p),`You repay ${$(P+ti)} over ${v.y} years, and ${$(ti)} of that is interest.`],st:[['Loan amount',$(P)],['Total interest',$(ti)],['Payment vs income',(p*12/v.inc*100).toFixed(0)+'%']],viz:donut(P,ti),note:'Payment uses Canadian semi-annual compounding. Property tax, heating, insurance and mortgage default insurance are not included.'}}},
+{n:'🚗',nm:'Car loan',t:'New vs used car loan',s:'Compare what each loan really costs once interest is added.',f:[['p1','New car price',40000,'$',5000,120000,500],['r1','New car rate',4.99,'%',0,15,.05],['p2','Used car price',25000,'$',5000,120000,500],['r2','Used car rate',8.99,'%',0,15,.05],['y','Loan term',5,'yrs',1,8,1]],
+run:v=>{const f=(P,r)=>{const m=r/1200,n=v.y*12,p=m?P*m/(1-Math.pow(1+m,-n)):P/n;return[p,p*n-P]},[a,ai]=f(v.p1,v.r1),[b,bi]=f(v.p2,v.r2),d=v.p1+ai-v.p2-bi;return{h:[d>=0?'The new car costs more by':'The used car costs more by',$(Math.abs(d)),`New: ${$(a)} a month. Used: ${$(b)} a month. Over ${v.y} years that includes ${$(ai)} vs ${$(bi)} in interest.`],st:[['New monthly',$(a)],['Used monthly',$(b)],['Interest gap',$(Math.abs(ai-bi))]],viz:stack([{n:'New car',a:v.p1,b:ai},{n:'Used car',a:v.p2,b:bi}]),note:'Taxes, fees, insurance, fuel and depreciation are not included.'}}}];
+let cur=0;const V=T.map(t=>t.f?Object.fromEntries(t.f.map(f=>[f[0],f[2]])):0);const nav=document.getElementById('nav');
+T.forEach((t,i)=>{const b=document.createElement('button');b.innerHTML=`${t.n} ${t.nm}${t.off?'<small>Next</small>':''}`;if(t.off){b.className='off';b.disabled=true}b.onclick=()=>show(i);nav.appendChild(b)});
+const fmt=x=>Number(x).toLocaleString('en-CA',{maximumFractionDigits:2});
+function show(i){cur=i;[...nav.querySelectorAll('button')].forEach((b,j)=>b.classList.toggle('on',j==i));const t=T[i];
+document.getElementById('t').textContent=t.t;document.getElementById('s').textContent=t.s;
+document.getElementById('in').innerHTML=t.f.map(f=>`<div class="f"><div class="fl"><label for="n${f[0]}">${f[1]}</label><div class="box">${f[3]=='$'?'<i>$</i>':''}<input id="n${f[0]}" data-k="${f[0]}" inputmode="decimal" value="${fmt(V[i][f[0]])}">${f[3]!='$'?'<i>'+f[3]+'</i>':''}</div></div></div>`).join('');
+document.querySelectorAll('#in input').forEach(x=>{x.oninput=()=>{const k=x.dataset.k,v=parseFloat(String(x.value).replace(/,/g,''))||0;V[cur][k]=v;document.querySelectorAll(`#in [data-k=${k}]`).forEach(o=>{if(o!==x&&o.type=='range')o.value=v;if(o!==x&&o.type!='range')o.value=fmt(v)});calc()};if(x.type!='range')x.onblur=()=>x.value=fmt(V[cur][x.dataset.k])});calc()}
+function calc(){const r=T[cur].run(V[cur]);document.getElementById('out').innerHTML=`<div class="hero"><p>${r.h[0]}</p><strong>${r.h[1]}</strong><em>${r.h[2]}</em></div><div class="st">${r.st.map(s=>`<div><small>${s[0]}</small><b>${s[1]}</b></div>`).join('')}</div>${r.viz}<details><summary>Assumptions</summary><p>${r.note}</p></details>`}
+show(0);
+</script></body></html>
