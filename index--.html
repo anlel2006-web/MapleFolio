@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1769aa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e161d" media="(prefers-color-scheme: dark)"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MapleFolio – Canadian portfolio and TFSA planner</title>
 <meta name="description" content="Build a mix of ETFs and stocks and see what it could grow to. Covers TFSA and RRSP room, account types and stress tests. Free and educational, not financial advice.">
 <meta name="theme-color" content="#1f6fb2">
@@ -116,24 +116,138 @@ details.mini>.mc{left:0;right:0;width:auto}
 .foot{padding-left:14px;padding-right:14px}
 }
 @media(max-width:480px){.row3{grid-template-columns:1fr 1fr}.pies{grid-template-columns:repeat(2,1fr)}}
+
+html{-webkit-text-size-adjust:100%}button,.btn,summary,a{touch-action:manipulation}
+#jump{display:none}
+@media(max-width:860px){
+#jump{display:block;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--acc);color:var(--bg);font:600 14px/1 'Instrument Sans',system-ui,sans-serif;padding:13px 18px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+}
+@media(max-width:640px){
+input,select{font-size:16px}
+body{font-size:16px}
+.fine,.tot,label{font-size:13px}
+.fine{line-height:1.5}
+#src,#src li,#src .fine{font-size:12px}
+.hold{grid-template-columns:minmax(0,1fr) 72px 44px}
+.x{width:44px}
+details.sec>summary{padding:14px 16px;font-size:18px}
+details.sec>.in{padding:0 16px 16px}
+.panel{padding:14px}
+.stat{padding:12px}.stat .v{font-size:24px}
+.stats{margin-bottom:14px}
+#sum{font-size:16px}
+.btns .btn{flex:1 1 auto;text-align:center}
+.wrap{padding-bottom:84px}
+h1{font-size:30px}
+.social a{flex:1 1 40%;justify-content:center}
+}
+
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 12px;align-items:end}
+.fg>div{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.fg label{display:flex;align-items:flex-end;min-height:2.7em;margin-bottom:4px;line-height:1.25}
+.fg input{height:42px;width:100%;padding:0 10px;font-size:16px}
 </style>
-</head>
+<style id="mf-pro">
+/* MapleFolio professional polish layer: overrides only, no logic changes */
+:root{--sh1:0 1px 2px rgba(15,35,55,.06),0 1px 1px rgba(15,35,55,.04);--sh2:0 4px 16px rgba(15,35,55,.08),0 1px 3px rgba(15,35,55,.05);--r:12px;--ring:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:color-mix(in srgb,var(--acc) 25%,transparent)}
+body{border-top:0;background:var(--bg);font-feature-settings:"tnum" 1,"cv11" 1;letter-spacing:.005em}
+body::before{content:"";display:block;height:3px;background:linear-gradient(90deg,var(--acc),var(--c3) 60%,var(--c2))}
+.wrap{padding-top:34px}
+/* header */
+h1{font-weight:600;letter-spacing:-.02em;font-size:clamp(30px,4.6vw,42px)}
+.sub{font-size:16px;line-height:1.55;color:var(--mute)}
+.maple{font-size:11px;letter-spacing:.09em;font-weight:600;border:0;background:color-mix(in srgb,var(--acc) 10%,transparent);padding:5px 11px;margin-bottom:14px}
+.hd-r .btn,details.mini>summary{font-size:12.5px;font-weight:600;border-radius:8px;padding:9px 13px;box-shadow:var(--sh1);transition:border-color .15s,box-shadow .15s,transform .15s}
+.hd-r .btn:hover,details.mini>summary:hover{box-shadow:var(--sh2);transform:translateY(-1px)}
+details.mini>.mc{border-radius:var(--r);box-shadow:0 12px 32px rgba(15,35,55,.18)}
+/* notice bar */
+#mf-note{border:1px solid var(--line)!important;border-left:3px solid var(--acc)!important;border-radius:8px!important;font-size:12.5px!important;box-shadow:var(--sh1)}
+/* cards */
+.panel,.stats,.welcome,.pie{border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh1)}
+.panel{padding:24px}.panel+.panel{margin-top:16px}
+.grid{gap:24px}
+h2{font-size:20px;letter-spacing:-.01em;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+details.sec>summary{font-size:17px;padding:15px 20px;cursor:pointer;transition:background .15s;border-radius:var(--r)}
+details.sec>summary:hover{background:color-mix(in srgb,var(--acc) 5%,transparent)}
+details.sec>summary::after{font-size:20px;color:var(--acc)}
+details.sec[open]>summary{border-bottom:1px solid var(--line);border-bottom-left-radius:0;border-bottom-right-radius:0}
+details.sec>.in{padding:18px 20px 22px}
+/* forms */
+label{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+input,select{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:40px;transition:border-color .15s,box-shadow .15s}
+input:hover,select:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+input:focus,select:focus,input:focus-visible,select:focus-visible,button:focus-visible{outline:0;border-color:var(--acc);box-shadow:var(--ring)}
+.btn{border-radius:8px;padding:8px 14px;font-weight:500;transition:all .15s}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.main{box-shadow:0 1px 2px rgba(15,35,55,.2);color:#fff}
+.btn.main:hover{color:#fff;filter:brightness(1.08);transform:translateY(-1px)}
+.x{border-radius:8px}
+/* results */
+#sum{font-size:16.5px;line-height:1.6;border-left:3px solid var(--acc)}
+.stats{margin-bottom:24px}
+.stat{padding:18px 20px}
+.stat .k{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;order:-1}
+.stat .v{font-size:30px;letter-spacing:-.02em;margin-top:6px}
+.chart text{font-size:11.5px}
+.legend{font-size:13px}
+table{font-size:13px}
+th{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid var(--line);padding:9px 6px}
+td{padding:9px 6px}
+tbody tr:hover td{background:color-mix(in srgb,var(--acc) 5%,transparent)}
+.pie.on{box-shadow:0 0 0 2px var(--acc)}
+.track{height:8px;border-radius:4px}.fill{border-radius:4px}
+.notes p{border-left-width:2px}
+/* footer */
+.foot{font-size:12px;padding-bottom:56px}
+.foot hr{margin-bottom:20px}
+.disc{border-radius:var(--r)}
+@media(max-width:640px){.panel{padding:18px}.grid{gap:16px}h2{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style id="mf-nav-css">
+.mf-nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh1);width:fit-content;max-width:100%}
+.mf-nav a{font:600 13px/1 'Instrument Sans',system-ui,sans-serif;color:var(--mute);text-decoration:none;padding:10px 14px;border-radius:7px;transition:background .15s,color .15s;white-space:nowrap}
+.mf-nav a:hover{color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.mf-nav a[aria-current=page]{background:var(--acc);color:#fff}
+.mf-nav a:focus-visible{outline:0;box-shadow:var(--ring)}
+h1 a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px}
+.page-one{max-width:760px;margin:0 auto}
+@media(max-width:640px){.mf-nav{width:100%}.mf-nav a{flex:1 1 auto;text-align:center;padding:12px 10px}}
+</style>
+<style id="mf-clean">
+.mf-bottom{max-width:1120px;margin:8px auto 0;padding:0 18px;position:relative;z-index:1;display:grid;gap:14px}
+.mf-bottom #sum{margin:0;font-size:16.5px;line-height:1.6}
+.mf-bottom .welcome{margin:0}
+.stats{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+.stat .k{line-height:1.3}
+.row3{align-items:end}
+.row3>div{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.row3 label{min-height:2.5em;display:flex;align-items:flex-end;line-height:1.25}
+.sub{max-width:none}.sub span{font-size:inherit!important}
+.hd-l{padding-top:0}
+@media(max-width:640px){.mf-bottom{padding:0 14px}}
+</style>
+<style>.maple{margin:8px 0 0}.maple+.mf-nav{margin-top:12px}</style></head>
 <body>
 <svg aria-hidden="true" viewBox="0 0 100 100" style="position:fixed;right:-70px;bottom:-70px;width:540px;height:540px;z-index:0;pointer-events:none;opacity:.045;fill:var(--acc)"><polygon points="50,2 60,20 68,15 66,38 80,32 76,42 98,48 88,60 92,66 78,72 80,78 56,76 56,98 44,98 44,76 20,78 22,72 8,66 12,60 2,48 24,42 20,32 34,38 32,15 40,20"/></svg>
 <div class="wrap">
 <div class="hd"><div class="hd-l">
-<div class="maple">TFSA · RRSP · TSX ready</div>
 <h1><svg class="leaf" viewBox="-2 -2 104 104" aria-hidden="true"><polygon class="lf" points="50,2 60,20 68,15 66,38 80,32 76,42 98,48 88,60 92,66 78,72 80,78 56,76 56,98 44,98 44,76 20,78 22,72 8,66 12,60 2,48 24,42 20,32 34,38 32,15 40,20"/><polyline class="tr" pathLength="100" points="28,64 42,52 52,58 72,36"/><circle class="tp" cx="72" cy="36" r="4.2"/></svg>MapleFolio</h1>
+<div class="maple">TFSA · RRSP</div>
+<nav class="mf-nav" aria-label="Calculators"><a href="index.html" aria-current="page">Portfolio planner</a><a href="tfsa.html">TFSA room</a><a href="rrsp.html">RRSP calculator</a></nav>
 <p class="sub">Build a mix of ETFs and stocks and see what it could grow to. <span style="font-size:12px">Educational estimate, not financial advice.</span></p>
 </div><div class="hd-r">
 <details class="mini"><summary>New here? Start in three steps</summary><div class="mc"><ol><li>Pick tab A, B or C and a starting mix, or type your own tickers.</li><li>Set your account type, starting amount, monthly add and years.</li><li>Read the plain-English summary, then compare your mixes below.</li></ol><p class="fine">Hover a result label for a definition.</p></div></details>
-<details class="mini"><summary>Which account for what?</summary><div class="mc"><ul class="fine" style="margin:0;padding-left:18px"><li><b>TFSA:</b> growth and withdrawals are tax-free.</li><li><b>RRSP:</b> contributions cut your taxable income; tax is paid on withdrawal.</li><li><b>FHSA:</b> first home; deductible in, tax-free out.</li><li><b>RESP:</b> a child’s education; the government adds a grant.</li><li><b>Taxable:</b> no shelter; Canadian dividends get a tax credit.</li><li><b>401(k) / IRA / Roth:</b> US accounts for US taxpayers.</li></ul><p class="fine">General education, not tax advice.</p></div></details><button class="btn" id="th" aria-label="Switch light or dark theme">Light / dark</button>
+<details class="mini"><summary>Which account for what?</summary><div class="mc"><ul class="fine" style="margin:0;padding-left:18px"><li><b>TFSA:</b> growth and withdrawals are tax-free.</li><li><b>RRSP:</b> contributions cut your taxable income; tax is paid on withdrawal.</li><li><b>FHSA:</b> first home; deductible in, tax-free out.</li></ul><p class="fine">General education, not tax advice.</p></div></details><button class="btn" id="th" aria-label="Switch light or dark theme">Light / dark</button>
 </div></div>
-<p class="fine" id="mf-note" style="border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;background:var(--panel);padding:10px 14px;margin:0 0 14px;color:var(--ink)"><b>Educational tool, not advice.</b> It does not know your situation and never tells you what to buy or sell. <a href="#disclosures" style="color:var(--acc)">Disclosures</a></p>
-<div class="welcome" id="welcome" hidden><p><b>New here?</b> Try an example mix (an illustration, not a suggestion), then change anything.</p><div class="btns" style="margin:0"><button class="btn" data-t="All-in-one equity">All-in-one equity</button><button class="btn" data-t="Balanced all-in-one">Balanced all-in-one</button><button class="btn" data-t="Canadian core">Canadian core</button><button class="btn" id="wx" aria-label="Dismiss welcome message">Dismiss</button></div></div>
+<p class="fine" id="mf-note" style="font-size:12px;line-height:1.4;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;background:var(--panel);padding:8px 12px;margin:0 0 14px;color:var(--ink)"><b>Educational tool, not advice.</b> It does not know your situation and never tells you what to buy or sell.</p>
+
 <div class="grid">
 <div>
-<details class="panel sec" id="tfsa-calc"><summary>TFSA contribution room</summary><div class="in"><p class="fine" style="margin-top:0">Estimate your unused TFSA room. Nothing you type leaves this page.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px"><div><label for="tc-birth">Birth year</label><input id="tc-birth" type="number" inputmode="numeric" value="1995" min="1900" max="2026"></div><div><label for="tc-res">Became a resident (year)</label><input id="tc-res" type="number" inputmode="numeric" placeholder="Optional" min="2009" max="2026"></div><div><label for="tc-con">Total contributions, all TFSAs ($)</label><input id="tc-con" type="text" inputmode="numeric" value="0"></div><div><label for="tc-wd" id="tc-l-wd">Withdrawals before 2026 ($)</label><input id="tc-wd" type="text" inputmode="numeric" value="0"></div><div><label for="tc-wd26" id="tc-l-w26">Withdrawals in 2026 ($)</label><input id="tc-wd26" type="text" inputmode="numeric" value="0"></div></div><p class="fine">Count every TFSA at every bank or broker. Contributions are money you put in, not account value. Room starts the year you turn 18 (2009 earliest) and counts only years you lived in Canada.</p><div style="text-align:center;margin:14px 0"><div class="fine" style="margin:0">Estimated room available now</div><div id="tc-room" style="font:700 34px/1.2 Newsreader,Georgia,serif;color:var(--acc)">$0</div><div id="tc-sub" class="fine" style="margin:4px 0 0"></div></div><div id="tc-rows" class="fine" style="font-size:13px;color:var(--ink)"></div><div id="tc-warn" style="color:var(--acc2);font-size:13px;margin-top:8px"></div><p id="tc-roll" class="fine" style="color:var(--acc2)"></p><details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px;color:var(--mute)">How room is counted</summary><ul class="fine" style="margin:8px 0 0;padding-left:18px"><li>Contributions use up room right away. Withdrawals are added back on January 1 of the next year, not right away.</li><li>Investment gains and losses do not change your room. Only what you put in and take out counts, so a loss never gives you room back.</li><li>Going over your room costs 1% of the highest excess amount in each month, from the first dollar. TFSAs have no $2,000 buffer.</li></ul></details><p class="fine"><b>CRA’s numbers can lag</b> (banks report once a year), so keep your own record. Your official room is in CRA My Account. Not financial advice.</p><p class="fine">The 2027 limit is not included.</p></div></details>
+
+
 <section class="panel">
 <h2>Your portfolios</h2><div class="btns" id="tabs" style="margin:0 0 14px"></div>
 <div class="row3">
@@ -141,7 +255,7 @@ details.mini>.mc{left:0;right:0;width:auto}
 <div><label for="con">Monthly add ($)</label><input id="con" type="number" min="0" step="50" value="500"></div>
 <div><label for="yrs">Years</label><input id="yrs" type="number" min="1" max="50" value="20"></div>
 </div>
-<div class="row3"><div><label for="acct">Account type</label><select id="acct"><option value="tfsa" selected>TFSA</option><option value="rrsp">RRSP</option><option value="fhsa">FHSA</option><option value="resp">RESP</option><option value="tax">Taxable</option><option value="k401">401(k)</option><option value="roth">Roth IRA</option><option value="ira">Traditional IRA</option></select></div><div><label for="tr">Tax rate (%)</label><input id="tr" type="number" min="0" max="60" value="35"></div><div><label for="inf">Inflation (%)</label><input id="inf" type="number" min="0" max="15" step="0.1" value="2"></div></div><label style="display:flex;gap:8px;align-items:center;margin:-6px 0 14px;color:var(--ink)"><input type="checkbox" id="real" style="width:auto">Show results in today’s dollars</label>
+<div class="row3"><div><label for="acct">Account type</label><select id="acct"><option value="tfsa" selected>TFSA</option><option value="rrsp">RRSP</option><option value="fhsa">FHSA</option></select></div><div><label for="tr">Tax rate (%)</label><input id="tr" type="number" min="0" max="60" value="35"></div><div><label for="inf">Inflation (%)</label><input id="inf" type="number" min="0" max="15" step="0.1" value="2"></div></div><label style="display:flex;gap:8px;align-items:center;margin:-6px 0 14px;color:var(--ink)"><input type="checkbox" id="real" style="width:auto">Show results in today’s dollars</label>
 <p class="fine" id="room" aria-live="polite" hidden style="margin:-6px 0 14px"></p>
 <label for="pn">Portfolio name</label><input id="pn" maxlength="24" style="margin-bottom:12px"><datalist id="tk"></datalist><div id="holds"></div>
 <div class="hold" style="grid-template-columns:1fr auto;margin-top:6px"><input id="nt" list="tk" placeholder="Add any ticker, e.g. AAPL, RY, SCHD" aria-label="Ticker to add" autocomplete="off"><button class="btn main" id="add">Add</button></div><div class="btns" style="margin-top:2px"><button class="btn" id="norm">Make weights total 100%</button></div><details style="margin-top:6px"><summary style="cursor:pointer;font-size:13px;color:var(--mute)">More actions</summary><div class="btns"><button class="btn" id="shr">Copy share link</button><button class="btn" id="csv">Export CSV</button><button class="btn" id="rst">Reset everything</button></div></details><div class="tot" id="addmsg"></div>
@@ -158,11 +272,11 @@ details.mini>.mc{left:0;right:0;width:auto}
 <section class="panel">
 <h2>Assumptions</h2>
 <div class="scroll"><table id="assume"></table></div>
-<details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px;color:var(--mute)">About these numbers</summary><p class="fine">Return, volatility and yield are rounded long-run estimates for illustration, not forecasts. Fees were checked in Nov 2026; confirm on each fund’s fact sheet. Stocks use sector averages. Crypto uses rough placeholders, priced in USD. Every value is editable and saved in this browser.</p></details>
+<details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px;color:var(--mute)">About these numbers</summary><p class="fine">Return, volatility and yield are rounded long-run estimates for illustration, not forecasts. Fees were checked in Nov 2026; confirm on each fund’s fact sheet. Stocks use sector averages. Every value is editable and saved in this browser.</p></details>
 </section>
 </div>
 <div>
-<div class="panel" id="sum" style="margin-bottom:18px"></div>
+
 <div class="stats" id="stats"></div>
 <section class="panel">
 <h2>Where it could go in <span id="yl"></span> years<span id="rl" style="font-weight:400;font-size:14px;color:var(--mute)"></span></h2>
@@ -177,7 +291,7 @@ details.mini>.mc{left:0;right:0;width:auto}
 </section>
 <section class="panel"><h2>Save or email this portfolio</h2><p class="fine" style="margin-top:0">Saved automatically in this browser.</p><label for="ea">Your email address</label><input id="ea" type="email" placeholder="name@example.com" autocomplete="email"><div class="btns"><button class="btn main" id="em">Email me this portfolio</button><button class="btn" id="cp">Copy summary</button><a id="ml" hidden target="_blank" rel="noopener"></a></div><div class="tot" id="emsg"></div><p class="fine">Opens your own email app. This page never sees your address.</p></section>
 <section class="panel"><h2>Portfolio mixes</h2><div class="pies" id="pies"></div></section>
-<section class="panel" id="btsec"><h2>Backtest and correlations</h2><p class="fine" style="margin-top:0">Replays portfolios A, B and C through real monthly returns (dividends included) while every holding has data. Ignores taxes, trading costs and account type. Past results do not predict future returns.</p><label for="btm">Rebalance</label><select id="btm" style="max-width:160px"><option value="y">Yearly</option><option value="q">Quarterly</option><option value="m">Monthly</option><option value="n">Never</option><option value="b">When 5 points or 25% off target (bands)</option></select><label style="display:flex;gap:8px;align-items:center;margin:10px 0;color:var(--ink)"><input type="checkbox" id="btc" style="width:auto" checked>Use my starting amount and monthly contribution</label><div id="bt"></div><p style="margin:16px 0 6px"><b>Correlations in the selected portfolio</b></p><div class="scroll"><table id="hm"></table></div><p class="fine" id="hmn"></p></section>
+<section class="panel" id="btsec"><h2>Backtest</h2><p class="fine" style="margin-top:0">Replays portfolios A, B and C through real monthly returns (dividends included) while every holding has data. Ignores taxes, trading costs and account type. Past results do not predict future returns.</p><label for="btm">Rebalance</label><select id="btm" style="max-width:160px"><option value="y">Yearly</option><option value="q">Quarterly</option><option value="m">Monthly</option><option value="n">Never</option><option value="b">When 5 points or 25% off target (bands)</option></select><label style="display:flex;gap:8px;align-items:center;margin:10px 0;color:var(--ink)"><input type="checkbox" id="btc" style="width:auto" checked>Use my starting amount and monthly contribution</label><div id="bt"></div><div id="hmwrap" hidden style="display:none!important"><p style="margin:16px 0 6px"><b>Correlations in the selected portfolio</b></p><div class="scroll"><table id="hm"></table></div><p class="fine" id="hmn"></p></div></section>
 <section class="panel"><h2>Educational example portfolios</h2><p class="fine" style="margin-top:0">Three sample mixes: growth-heavy, balanced and lower-risk. Educational examples only, not matched to anyone’s goals or risk tolerance, and the funds named are not suggestions to buy.</p><div id="ex"></div></section>
 <section class="panel"><h2>Rebalancing illustration</h2><p class="fine" style="margin-top:0">Arithmetic only: see how far each holding is from its target weight. Not a recommendation to buy or sell.</p><label for="rc">New cash to add ($)</label><input id="rc" type="number" min="0" step="100" value="0" style="max-width:160px"><div class="scroll" style="margin-top:10px"><table id="rb"></table></div></section><section class="panel"><h2>Compare portfolios and stress tests</h2><div class="scroll"><table id="cmp"></table></div><p class="fine" id="cmpn"></p><p class="fine">This compares the mixes you entered using the same editable assumptions and past stress figures. It is not a ranking and does not suggest one mix is better for you.</p></section>
 <section class="panel notes"><h2>About the mix you built</h2><p class="fine" style="margin-top:0">Automatic observations from your weights. Information only, not recommendations.</p><div id="ins"></div></section>
@@ -189,8 +303,8 @@ details.mini>.mc{left:0;right:0;width:auto}
 <li>QQQ 0.18%, AGG 0.03%, GLD 0.40%: <a href="https://etf.pionline.com/etf-screener?ac=s" target="_blank" rel="noopener">Pensions &amp; Investments ETF screener</a>. VNQ 0.13%: <a href="https://www.unilink.us/blog/best-index-funds-2026" target="_blank" rel="noopener">Unilink</a> (secondary)</li>
 <li>XEQT 0.20%: <a href="https://www.blackrock.com/ca/individual/en/literature/fact-sheet/xeqt-ishares-core-equity-etf-portfolio-fund-fact-sheet-en-ca.pdf" target="_blank" rel="noopener">BlackRock Canada fact sheet, Apr 2026</a>. XIC 0.06%: <a href="https://etfportfolioblueprint.com/posts/breaking-up-with-xeqt-how-to-replace-the-ishares-core-equity-etf-portfolio" target="_blank" rel="noopener">ETF Portfolio Blueprint</a></li>
 <li>VGRO, XGRO, VBAL, XBAL, VCNS, XCNS: fees are approximate management expense ratios (about 0.20% to 0.25%); their expected return, volatility and yield are my blended estimates from the equity and bond assumptions, not provider figures. Check the fund pages for current numbers. Backtest history is not included for them yet.</li>
-<li>2026 contribution limits: TFSA $7,000 a year ($109,000 total since 2009), RRSP $33,810 (or 18% of last year’s earned income, whichever is lower), FHSA $8,000 a year and $40,000 for life: <a href="https://www.investmentexecutive.com/news/cra-announces-cpp-maximum-pensionable-earnings-for-2026/" target="_blank" rel="noopener">Investment Executive on CRA figures</a>. RESP: 20% grant on the first $2,500 a year, $7,200 per child: <a href="https://www.canada.ca/en/services/benefits/education/education-savings/savings-grant.html" target="_blank" rel="noopener">Government of Canada</a>; $50,000 lifetime contribution limit per child: <a href="https://www.wealthsimple.com/en-ca/learn/resp-faqs" target="_blank" rel="noopener">Wealthsimple</a>. These change yearly.</li>
-<li>TFSA, FHSA and RESP are not covered by the Canada–US treaty exemption on US dividends, only the RRSP is: <a href="https://help.wealthsimple.com/hc/en-ca/articles/360056584994-Non-resident-withholding-taxes-and-how-to-minimize-them" target="_blank" rel="noopener">Wealthsimple Help</a></li>
+<li>2026 contribution limits: TFSA $7,000 a year ($109,000 total since 2009), RRSP $33,810 (or 18% of last year’s earned income, whichever is lower), FHSA $8,000 a year and $40,000 for life: <a href="https://www.investmentexecutive.com/news/cra-announces-cpp-maximum-pensionable-earnings-for-2026/" target="_blank" rel="noopener">Investment Executive on CRA figures</a>. These change yearly.</li>
+<li>TFSA and FHSA are not covered by the Canada–US treaty exemption on US dividends, only the RRSP is: <a href="https://help.wealthsimple.com/hc/en-ca/articles/360056584994-Non-resident-withholding-taxes-and-how-to-minimize-them" target="_blank" rel="noopener">Wealthsimple Help</a></li>
 <li>VFV 0.09% (Vanguard also lists 0.08%): <a href="https://etfmarket.cboe.com/canada/en/etf-comparison/VEQT-vs-VFV" target="_blank" rel="noopener">Cboe Canada</a>. VEQT 0.24% is the last audited MER I found (<a href="https://www.tradingview.com/symbols/TSX-VEQT/profile/" target="_blank" rel="noopener">TradingView</a>); <a href="https://www.fool.ca/2026/09/11/vfv-isnt-a-complete-portfolio-heres-what-canadian-investors-may-be-missing/" target="_blank" rel="noopener">Motley Fool Canada</a> reports Vanguard cut its management fee to 0.17% in late 2025, so VEQT may now cost less</li></ul>
 <b>Canadian tax rules</b><ul>
 <li>Capital gains inclusion stays at 50% (the proposed increase was cancelled in March 2025): <a href="https://www.fidelity.ca/en/insights/articles/understanding-capital-gains-tax" target="_blank" rel="noopener">Fidelity Canada</a></li>
@@ -202,42 +316,16 @@ details.mini>.mc{left:0;right:0;width:auto}
 <ul><li>XBB’s 0.10% expense ratio</li>
 <li>Stress figures for Canada, international, bonds outside the US, gold and the 2020 COVID window, and the 2008 REIT figure: from memory of published index returns</li>
 <li>Expected returns, volatilities and yields (my assumptions until you load Yahoo history), correlations, the 10% withholding I assume on non-US foreign dividends, and the single-stock stress scaling</li>
-<li>Proxy history (build_market_data.py): before they existed, IBIT borrows Bitcoin (BTC-USD) history, SGOV borrows BIL and BUG borrows CIBR; a proxy is similar but not identical (no fund fee, different holdings), so those months are approximate</li>
-<li>Lazy-portfolio presets: weights for Bogleheads Three Funds, Bogleheads Four Funds and Mebane Faber Ivy come from the lists on <a href="https://www.portfoliovisualizer.com/" target="_blank" rel="noopener">Portfolio Visualizer</a>; TIP and GSG fees and assumptions, and the Commodities stress figures (−46% in 2008, −35% in the 2020 window, +26% in 2022), are from memory</li>
-<li>Example portfolios: the bucket percentages follow a common high-growth, balanced and conservative template; the site author picked the specific funds and split buckets that named two funds (for example 20% VUG and 20% QQQ). Expense ratios for VUG, VBK, SOXX, BUG, IBIT, VYM and SGOV, their expected returns and volatilities, and the new Cash stress figures (+2% in 2008, 0% in the 2020 window, +1.5% in 2022) are from memory, not checked</li>
-<li>US accounts (401(k), Traditional IRA, Roth IRA): simplified treatment that I set from memory of the rules, with no US withholding on US or Canadian dividends and about 10% foreign tax lost on international and emerging dividends (no credit is available inside these accounts); no contribution limits, penalties or required distributions</li>
-<li>Crypto: the ten picks are the largest non-stablecoin coins in rankings from <a href="https://www.nasdaq.com/articles/10-biggest-cryptocurrencies-2026-bitcoin-ether-and-altcoins/" target="_blank" rel="noopener">Nasdaq</a> and <a href="https://www.ibtimes.com.au/top-10-cryptocurrencies-2026-market-leaders-emerging-contenders-1872590" target="_blank" rel="noopener">IBTimes</a>, and rankings shift often; expected return, volatility, the −45% (2020 window) and −64% (2022) crypto stress figures, and correlations are my estimates from memory; 2008 is set to 0% because Bitcoin did not exist yet</li>
+<li>Proxy history (build_market_data.py): before they existed, SGOV borrows BIL and BUG borrows CIBR; a proxy is similar but not identical (no fund fee, different holdings), so those months are approximate</li>
+<li>TIP and GSG fees and assumptions, and the Commodities stress figures (−46% in 2008, −35% in the 2020 window, +26% in 2022), are from memory</li>
+<li>Example portfolios: the bucket percentages follow a common high-growth, balanced and conservative template; the site author picked the specific funds and split buckets that named two funds (for example 20% VUG and 20% QQQ). Expense ratios for VUG, VBK, SOXX, BUG, VYM and SGOV, their expected returns and volatilities, and the new Cash stress figures (+2% in 2008, 0% in the 2020 window, +1.5% in 2022) are from memory, not checked</li>
 <li>Stock list membership for the S&amp;P 500, Nasdaq-100 and TSX: from memory, not checked against the index providers</li></ul></details>
 </section>
 </div>
 </div>
 </div>
-<script>(function(){var L={2009:5000,2010:5000,2011:5000,2012:5000,2013:5500,2014:5500,2015:10000,2016:5500,2017:5500,2018:5500,2019:6000,2020:6000,2021:6000,2022:6000,2023:6500,2024:7000,2025:7000,2026:7000};var g=function(i){return document.getElementById(i)};var fm=function(n){return(n<0?"-":"")+"$"+Math.abs(Math.round(n)).toLocaleString("en-CA")};var nv=function(i){return parseFloat(String(g(i).value).replace(/[^0-9.]/g,""))||0};var rw=function(a,b){return"<div style='display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)'><span>"+a+"</span><b>"+b+"</b></div>"};
-var LASTY=Math.max.apply(null,Object.keys(L).map(Number));
-g("tc-l-wd").textContent="Withdrawals before "+LASTY+" ($)";g("tc-l-w26").textContent="Withdrawals in "+LASTY+" ($)";
-function calc(){
-var birth=nv("tc-birth"),res=nv("tc-res"),con=nv("tc-con"),wd=nv("tc-wd"),w=nv("tc-wd26");
-var cy=new Date().getFullYear(),rolled=cy>LASTY;
-var st=Math.max(2009,birth+18,res||0),cum=0,y;for(y=st;y<=LASTY;y++)cum+=L[y];
-var base=cum-con+wd;
-var e0=Math.max(0,-base),q=Math.min(w,e0),back=w-q;
-var room=rolled?base+back:base;
-var excess=rolled?Math.max(0,-room):e0-q;
-g("tc-room").textContent=fm(Math.max(room,0));
-g("tc-sub").textContent=st>LASTY?"Not eligible to accrue room yet.":(excess>0?"You may be over-contributed by "+fm(excess):"Eligible since "+st+" ("+LASTY+" limit: "+fm(L[LASTY])+")");
-var r=rw(st>LASTY?"Annual limits, added up":"Annual limits since "+st+", added up",fm(cum))+rw("Less: contributions, all TFSAs","-"+fm(con))+rw("Plus: withdrawals from earlier years",fm(wd));
-if(rolled){r+=rw("Plus: "+LASTY+" withdrawals, added back Jan 1, "+(LASTY+1),fm(back));if(q>0)r+=rw("Withdrawals that removed an excess (not added back)",fm(q));r+=rw("Room available now (before the "+cy+" limit)",fm(room))}
-else{if(base<0){r+=rw("Over your room",fm(e0));if(q>0)r+=rw("Less: "+LASTY+" withdrawals that removed the excess (not added back)","-"+fm(q));r+=rw("Excess still in your TFSAs",fm(excess))}else r+=rw("Room available now",fm(base));
-if(back>0)r+=rw(LASTY+" withdrawals, added back Jan 1, "+(LASTY+1),fm(back))}
-g("tc-rows").innerHTML=r;
-var t="";
-if(excess>0){t="Excess in your TFSAs: "+fm(excess)+". The CRA charges 1% of the highest excess in each month, from the first dollar (there is no $2,000 buffer for TFSAs), so about "+fm(excess*.01)+" a month at this level. It applies for the whole month even if you remove the excess later that month, and it is higher if the excess was bigger earlier in the month. Withdraw the excess as soon as you can; new room on January 1 can also absorb it."}
-else if(room>0&&!rolled){t="Unused room carries forward, so there is no deadline to use it."}
-if(q>0)t+=(t?" ":"")+"Your "+LASTY+" withdrawals already removed "+fm(q)+" of the excess, and that part is not added back to your room.";
-g("tc-warn").textContent=t;
-g("tc-roll").textContent=rolled?"It is now "+cy+", but this calculator only has dollar limits through "+LASTY+". The "+cy+" limit is not included: add it to the room shown above once CRA announces it.":"";
-}
-["tc-birth","tc-res","tc-con","tc-wd","tc-wd26"].forEach(function(i){g(i).addEventListener("input",function(){if(i.indexOf("tc-con")===0||i==="tc-wd"||i==="tc-wd26"){var d=String(g(i).value).replace(/[^0-9]/g,"");g(i).value=d?Number(d).toLocaleString("en-CA"):""}calc()})});calc()})();</script><footer class="foot"><hr><section class="disc" id="disclosures" aria-labelledby="disc-h"><h2 id="disc-h">Disclosures</h2><p><b>Not advice, not a registrant.</b> MapleFolio is an educational tool. It and its author are not registered as an investment adviser or dealer, give no personal advice, and do not arrange trades. Examples and calculations are illustrations.</p><p><b>No compensation.</b> MapleFolio is free, with no sponsors, ads, affiliate or referral deals, and no company named here paid to be included. If that changes, it will be disclosed first, on the page or video it affects, naming the company and the kind of payment.</p></section><nav class="social" aria-label="MapleFolio on social media"><span class="sl">Follow MapleFolio</span><a href="https://www.tiktok.com/@maplefolio7" target="_blank" rel="noopener noreferrer" aria-label="MapleFolio on TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.1 4.2 5 4.4"/></svg>TikTok</a><a href="https://www.instagram.com/maplefolio.ca" target="_blank" rel="noopener noreferrer" aria-label="MapleFolio on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a><a href="https://www.youtube.com/@maplefolio" target="_blank" rel="noopener noreferrer" aria-label="MapleFolio on YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor" stroke="none"/></svg>YouTube</a><a href="https://www.facebook.com/profile.php?id=100069758487277" target="_blank" rel="noopener noreferrer" aria-label="MapleFolio on Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 21v-8h2.7l.5-3.2h-3.2V7.9c0-.9.4-1.6 1.7-1.6h1.6V3.5c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.3H8.5V13h2.8v8"/></svg>Facebook</a></nav><p style="margin:0">Made in Canada. Educational estimates only, not financial, tax or investment advice. Projections use editable long-run assumptions; past results do not predict future returns. Check current tax rules and your contribution room.</p></footer>
+<div class="mf-bottom" id="mf-bottom"><div class="welcome" id="welcome" hidden><p><b>New here?</b> Try an example mix (an illustration, not a suggestion), then change anything.</p><div class="btns" style="margin:0"><button class="btn" data-t="All-in-one equity">All-in-one equity</button><button class="btn" data-t="Balanced all-in-one">Balanced all-in-one</button><button class="btn" data-t="Canadian core">Canadian core</button><button class="btn" id="wx" aria-label="Dismiss welcome message">Dismiss</button></div></div><div class="panel" id="sum"></div></div>
+<footer class="foot"><hr><section class="disc" id="disclosures" aria-labelledby="disc-h"><h2 id="disc-h">Disclosures</h2><p><b>Not advice, not a registrant.</b> MapleFolio is an educational tool. It and its author are not registered as an investment adviser or dealer, give no personal advice, and do not arrange trades. Examples and calculations are illustrations.</p><p><b>No compensation.</b> MapleFolio is free, with no sponsors, ads, affiliate or referral deals, and no company named here paid to be included. If that changes, it will be disclosed first, on the page or video it affects, naming the company and the kind of payment.</p></section><nav class="social" aria-label="MapleFolio on social media"><span class="sl">Follow MapleFolio</span><a href="https://www.tiktok.com/@maplefolio.net" target="_blank" rel="noopener noreferrer" aria-label="MapleFolio on TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.1 4.2 5 4.4"/></svg>TikTok</a><a href="https://www.instagram.com/maplefolio.ca" target="_blank" rel="noopener noreferrer" aria-label="MapleFolio on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a><a href="https://www.youtube.com/@maplefolio" target="_blank" rel="noopener noreferrer" aria-label="MapleFolio on YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor" stroke="none"/></svg>YouTube</a><a href="https://www.facebook.com/profile.php?id=100069758487277" target="_blank" rel="noopener noreferrer" aria-label="MapleFolio on Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 21v-8h2.7l.5-3.2h-3.2V7.9c0-.9.4-1.6 1.7-1.6h1.6V3.5c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.3H8.5V13h2.8v8"/></svg>Facebook</a></nav><p style="margin:0">Made in Canada. Educational estimates only, not financial, tax or investment advice. Projections use editable long-run assumptions; past results do not predict future returns. Check current tax rules and your contribution room.</p></footer>
 <script>
 const E={
 VTI:["Vanguard Total US Market","Equity","US",.03,7.5,15.5,1.4],
@@ -261,21 +349,10 @@ AGG:["iShares Core US Aggregate Bond","Bonds","US",.03,4,5.5,3.4],
 XBB:["iShares Core Canadian Bond","Bonds","Canada",.10,3.5,5.5,3.3],
 VNQ:["Vanguard Real Estate","Real estate","US",.13,6.5,19,3.8],
 GLD:["SPDR Gold Shares","Gold","Global",.40,4,15,0],
-"BTC-USD":["Bitcoin","Crypto","Global",0,10,55,0],
-"ETH-USD":["Ethereum","Crypto","Global",0,11,70,0],
-"XRP-USD":["XRP","Crypto","Global",0,10,85,0],
-"BNB-USD":["BNB","Crypto","Global",0,10,65,0],
-"SOL-USD":["Solana","Crypto","Global",0,12,85,0],
-"TRX-USD":["TRON","Crypto","Global",0,9,80,0],
-"DOGE-USD":["Dogecoin","Crypto","Global",0,9,95,0],
-"ADA-USD":["Cardano","Crypto","Global",0,9,85,0],
-"AVAX-USD":["Avalanche","Crypto","Global",0,10,90,0],
-"SUI20947-USD":["Sui","Crypto","Global",0,11,100,0],
 VUG:["Vanguard Growth","Equity","US",.04,9,19,.5],
 VBK:["Vanguard Small-Cap Growth","Equity","US",.07,8.5,22,.5],
 SOXX:["iShares Semiconductor","Equity","US",.34,10,30,.6],
 BUG:["Global X Cybersecurity","Equity","US",.51,9,23,.2],
-IBIT:["iShares Bitcoin Trust","Crypto","Global",.25,10,55,0],
 VYM:["Vanguard High Dividend Yield","Equity","US",.06,7,14,2.8],
 SGOV:["iShares 0-3 Month Treasury","Cash","US",.09,3.5,1,3.5],
 TIP:["iShares TIPS Bond","Bonds","US",.18,3.5,6,2.5],
@@ -300,7 +377,7 @@ I:"CNR CP WCN TFII CAE WSP STN GFL",M:"B AEM NTR WPM FNV TECK.B K FM CCO AGI",U:
 LST.forEach(([rg,o])=>Object.keys(o).forEach(k=>o[k].split(" ").forEach(t=>{const s=SEC[k],id=rg==="CA"?t+".TO":t;if(!E[id])E[id]=[s[0]+" stock","Equity",rg==="CA"?"Canada":"US",0,s[1],s[2],s[3],1,k]})));
 const CL=["Equity","Bonds","Real estate","Gold","Crypto","Cash","Commodities"],RG=["US","Canada","International","Emerging","Global"];
 const COL=["var(--c1)","var(--c2)","var(--c3)","var(--c4)","var(--c5)","var(--c6)","var(--mute)"];
-const TPL={"80/20 US + bonds":[["VTI",64],["VXUS",16],["BND",20]],"All-in-one equity":[["XEQT",100]],"Growth all-in-one":[["VGRO",100]],"Balanced all-in-one":[["VBAL",100]],"Canadian core":[["XIC",30],["VFV",30],["VEA",20],["XBB",20]],"Growth tilt":[["VOO",50],["QQQ",25],["VWO",10],["BND",15]],"Diversified with gold":[["VTI",40],["VXUS",20],["BND",25],["VNQ",5],["GLD",10]],"Bogleheads three funds":[["VTI",50],["VXUS",30],["BND",20]],"Bogleheads four funds":[["VTI",50],["VXUS",30],["BND",10],["TIP",10]],"Mebane Faber Ivy":[["VTI",20],["VXUS",20],["BND",20],["VNQ",20],["GSG",20]]};
+const TPL={"80/20 US + bonds":[["VTI",64],["VXUS",16],["BND",20]],"All-in-one equity":[["XEQT",100]],"Growth all-in-one":[["VGRO",100]],"Balanced all-in-one":[["VBAL",100]],"Canadian core":[["XIC",30],["VFV",30],["VEA",20],["XBB",20]],"Growth tilt":[["VOO",50],["QQQ",25],["VWO",10],["BND",15]],"Diversified with gold":[["VTI",40],["VXUS",20],["BND",25],["VNQ",5],["GLD",10]]};
 const mk=k=>TPL[k].map(a=>({t:a[0],w:a[1]}));
 const PF=[mk("80/20 US + bonds"),mk("All-in-one equity"),mk("Growth tilt")];let cur=0,H=PF[0];
 const ST={"2008 (calendar year)":{Equity:{US:-37,Canada:-33,International:-43,Emerging:-53,Global:-40},Bonds:{US:5,Canada:6},"Real estate":-38,Gold:6,Crypto:0,Cash:2,Commodities:-46},"2020 COVID crash (Feb 19–Mar 23)":{Equity:{US:-34,Canada:-37,International:-34,Emerging:-32,Global:-34},Bonds:{US:-3,Canada:-3},"Real estate":-42,Gold:-5,Crypto:-45,Cash:0,Commodities:-35},"2022 (calendar year)":{Equity:{US:-18,Canada:-6,International:-14,Emerging:-20,Global:-18},Bonds:{US:-13,Canada:-12},"Real estate":-25,Gold:0,Crypto:-64,Cash:1.5,Commodities:26}};
@@ -398,13 +475,13 @@ $("shr").onclick=async()=>{const u=location.href.split("#")[0]+"#s="+btoa(unesca
 $("rst").onclick=function(){if(this.dataset.c){try{localStorage.removeItem("pa-st")}catch(e){}location.hash="";location.reload()}else{this.dataset.c=1;this.textContent="Click again to erase saved portfolios";setTimeout(()=>{delete this.dataset.c;this.textContent="Reset everything"},4000)}};
 $("pn").oninput=()=>{NAMES[cur]=$("pn").value.slice(0,24);renderTabs();update()};
 $("norm").onclick=()=>{const t=H.reduce((s,h)=>s+h.w,0);if(t>0){H.forEach(h=>h.w=Math.round(h.w/t*1000)/10);const d=100-H.reduce((s,h)=>s+h.w,0);H[0].w=Math.round((H[0].w+d)*10)/10}renderHolds();update()};
-const EX=[{n:"1. High-growth example",b:"A growth-heavy mix with a large share in stocks. Mixes like this have historically seen large short-term swings. Whether any such mix fits a person depends on their own goals, time horizon and risk tolerance, which this page does not assess.",a:[["U.S. large-cap growth equities","VUG 20%, QQQ 20%",40],["International and emerging-market equities","VWO",20],["Small and mid-cap growth equities","VBK",15],["Sector and innovation thematic ETFs","SOXX 8%, BUG 7%",15],["Alternatives, crypto and cash","IBIT 5%, SGOV 5%",10]],h:[["VUG",20],["QQQ",20],["VWO",20],["VBK",15],["SOXX",8],["BUG",7],["IBIT",5],["SGOV",5]]},{n:"2. Balanced example",b:"A mix of stocks and bonds, with a small share in real estate and gold. It illustrates how adding bonds changes a portfolio’s historical ups and downs. Losses are still possible.",a:[["Broad-market equities","VTI",50],["International developed markets","VXUS",15],["Investment-grade bonds","BND",25],["REITs and commodities","VNQ 5%, GLD 5%",10]],h:[["VTI",50],["VXUS",15],["BND",25],["VNQ",5],["GLD",5]]},{n:"3. Lower-risk example",b:"A mix weighted toward bonds and cash-like funds. It illustrates a lower-volatility profile, but it is not risk-free: bonds and stocks can both fall, and returns may not keep up with inflation.",a:[["Broad-market dividend equities","VYM",20],["U.S. aggregate investment-grade bonds","BND",50],["Short-term T-bills and cash equivalents","SGOV",20],["Gold and defensive commodities","GLD",10]],h:[["VYM",20],["BND",50],["SGOV",20],["GLD",10]]}];
+const EX=[{n:"1. High-growth example",b:"A growth-heavy mix with a large share in stocks. Mixes like this have historically seen large short-term swings. Whether any such mix fits a person depends on their own goals, time horizon and risk tolerance, which this page does not assess.",a:[["U.S. large-cap growth equities","VUG 20%, QQQ 20%",40],["International and emerging-market equities","VWO",20],["Small and mid-cap growth equities","VBK",15],["Sector and innovation thematic ETFs","SOXX 8%, BUG 7%",15],["Short-term T-bills and cash equivalents","SGOV",10]],h:[["VUG",20],["QQQ",20],["VWO",20],["VBK",15],["SOXX",8],["BUG",7],["SGOV",10]]},{n:"2. Balanced example",b:"A mix of stocks and bonds, with a small share in real estate and gold. It illustrates how adding bonds changes a portfolio’s historical ups and downs. Losses are still possible.",a:[["Broad-market equities","VTI",50],["International developed markets","VXUS",15],["Investment-grade bonds","BND",25],["REITs and commodities","VNQ 5%, GLD 5%",10]],h:[["VTI",50],["VXUS",15],["BND",25],["VNQ",5],["GLD",5]]},{n:"3. Lower-risk example",b:"A mix weighted toward bonds and cash-like funds. It illustrates a lower-volatility profile, but it is not risk-free: bonds and stocks can both fall, and returns may not keep up with inflation.",a:[["Broad-market dividend equities","VYM",20],["U.S. aggregate investment-grade bonds","BND",50],["Short-term T-bills and cash equivalents","SGOV",20],["Gold and defensive commodities","GLD",10]],h:[["VYM",20],["BND",50],["SGOV",20],["GLD",10]]}];
 $("ex").innerHTML=EX.map((x,i)=>`<div style="border-top:1px solid var(--line);padding:12px 0"><b>${x.n}</b><p class="fine" style="margin:4px 0 8px"><b>What this example illustrates:</b> ${x.b}</p><div class="scroll"><table><tr><th>Bucket</th><th>Example funds</th><th>Example weight</th></tr>${x.a.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}%</td></tr>`).join("")}</table></div><div class="btns" style="margin-top:8px"><button class="btn" data-x="${i}">Load this example into the builder</button></div></div>`).join("");
 document.querySelectorAll("#ex [data-x]").forEach(b=>b.onclick=()=>{H=PF[cur]=EX[+b.dataset.x].h.map(a=>({t:a[0],w:a[1]}));renderHolds();update()});
 $("tpl").innerHTML=Object.keys(TPL).map(k=>`<button class="btn" data-k="${k}">${k}</button>`).join("");
 document.querySelectorAll("#tpl .btn").forEach(b=>b.onclick=()=>{H=PF[cur]=TPL[b.dataset.k].map(a=>({t:a[0],w:a[1]}));renderHolds();update()});
-const NM={GOOGL:"Alphabet (Google) class A",GOOG:"Alphabet (Google) class C",NVDA:"Nvidia",AAPL:"Apple",MSFT:"Microsoft",AMZN:"Amazon",META:"Meta Platforms",TSLA:"Tesla",NFLX:"Netflix",AVGO:"Broadcom",AMD:"AMD","BRK.B":"Berkshire Hathaway B",JPM:"JPMorgan Chase",V:"Visa",LLY:"Eli Lilly",WMT:"Walmart",COST:"Costco",DIS:"Disney",PLTR:"Palantir","SHOP.TO":"Shopify (TSX)","RY.TO":"Royal Bank (TSX)","TD.TO":"TD Bank (TSX)","ENB.TO":"Enbridge (TSX)","BTC-USD":"Bitcoin","ETH-USD":"Ethereum","XRP-USD":"XRP","BNB-USD":"BNB","SOL-USD":"Solana","TRX-USD":"TRON","DOGE-USD":"Dogecoin","ADA-USD":"Cardano","AVAX-USD":"Avalanche","SUI20947-USD":"Sui"};
-const AL={NVDIA:"NVDA",NVIDIA:"NVDA",GOOGLE:"GOOGL",ALPHABET:"GOOGL",FACEBOOK:"META",APPLE:"AAPL",MICROSOFT:"MSFT",AMAZON:"AMZN",TESLA:"TSLA",NETFLIX:"NFLX",BROADCOM:"AVGO",BERKSHIRE:"BRK.B","BRK-B":"BRK.B",SHOPIFY:"SHOP.TO",WALMART:"WMT",COSTCO:"COST",DISNEY:"DIS",PALANTIR:"PLTR",BTC:"BTC-USD",BITCOIN:"BTC-USD",ETH:"ETH-USD",ETHEREUM:"ETH-USD",XRP:"XRP-USD",RIPPLE:"XRP-USD",BNB:"BNB-USD",SOL:"SOL-USD",SOLANA:"SOL-USD",TRX:"TRX-USD",TRON:"TRX-USD",DOGE:"DOGE-USD",DOGECOIN:"DOGE-USD",ADA:"ADA-USD",CARDANO:"ADA-USD",AVAX:"AVAX-USD",AVALANCHE:"AVAX-USD",SUI:"SUI20947-USD"};
+const NM={GOOGL:"Alphabet (Google) class A",GOOG:"Alphabet (Google) class C",NVDA:"Nvidia",AAPL:"Apple",MSFT:"Microsoft",AMZN:"Amazon",META:"Meta Platforms",TSLA:"Tesla",NFLX:"Netflix",AVGO:"Broadcom",AMD:"AMD","BRK.B":"Berkshire Hathaway B",JPM:"JPMorgan Chase",V:"Visa",LLY:"Eli Lilly",WMT:"Walmart",COST:"Costco",DIS:"Disney",PLTR:"Palantir","SHOP.TO":"Shopify (TSX)","RY.TO":"Royal Bank (TSX)","TD.TO":"TD Bank (TSX)","ENB.TO":"Enbridge (TSX)"};
+const AL={NVDIA:"NVDA",NVIDIA:"NVDA",GOOGLE:"GOOGL",ALPHABET:"GOOGL",FACEBOOK:"META",APPLE:"AAPL",MICROSOFT:"MSFT",AMAZON:"AMZN",TESLA:"TSLA",NETFLIX:"NFLX",BROADCOM:"AVGO",BERKSHIRE:"BRK.B","BRK-B":"BRK.B",SHOPIFY:"SHOP.TO",WALMART:"WMT",COSTCO:"COST",DISNEY:"DIS",PALANTIR:"PLTR"};
 $("tk").innerHTML=Object.keys(E).map(k=>`<option value="${k}">${esc(NM[k]||E[k][0])}</option>`).join("");
 const BASE={};Object.keys(E).forEach(k=>BASE[k]=E[k].slice());const USER={};const NAMES=["Portfolio A","Portfolio B","Portfolio C"];
 function loadS(S){if(S){(S.U||[]).forEach(([k,v])=>{if(/^[A-Z0-9.\-^=]{1,12}$/.test(k)&&Array.isArray(v)&&v.length>=7&&v.slice(3,7).every(isFinite)){const had=!!E[k],cl=CL.includes(v[1])?v[1]:"Equity",rg=RG.includes(v[2])?v[2]:"US",nn=v.slice(3,7).map(Number),nmx=String(v[0]).replace(/[^\w .,&()\/+'’-]/g,"").slice(0,60)||k;if(nn[0]<0||nn[0]>10||nn[1]<-50||nn[1]>100||nn[2]<0||nn[2]>300||nn[3]<0||nn[3]>100)return;const ww=[nmx,cl,rg,nn[0],nn[1],nn[2],nn[3],v[7]?1:0,v[8]?"X":0];E[k]=ww;BASE[k]=ww.slice();USER[k]=1;if(!had){const o=document.createElement("option");o.value=k;$("tk").appendChild(o)}}});(S.PF||[]).forEach((p,i)=>{if(PF[i]&&Array.isArray(p)){const q=p.filter(x=>x&&E[x.t]&&isFinite(x.w));if(q.length)PF[i].splice(0,PF[i].length,...q.map(x=>({t:x.t,w:+x.w})))}});if(S.V)["val","con","yrs","acct","tr","inf"].forEach((id,i)=>{if(S.V[i]!=null)$(id).value=S.V[i]});if(S.N)NAMES.splice(0,3,...S.N.slice(0,3).map(x=>String(x).slice(0,24)))}}
@@ -499,5 +576,9 @@ function close(){w.hidden=true;try{localStorage.setItem("mf_seen","1")}catch(e){
 w.querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",()=>{const t=Array.from(document.querySelectorAll("#tpl button")).find(x=>x.textContent.trim()===b.dataset.t);if(t)t.click();close()}));
 document.getElementById("wx").addEventListener("click",close)})();
 </script>
+<a id="jump" href="#stats" aria-label="Jump between your mix and results">See results ↓</a>
+<script>(function(){var j=document.getElementById("jump"),s=document.getElementById("stats"),t=document.getElementById("tabs");if(!j||!s||!("IntersectionObserver" in window))return;var seen=false;new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen){j.textContent="Edit mix ↑";j.setAttribute("href","#tabs")}else{j.textContent="See results ↓";j.setAttribute("href","#stats")}},{threshold:0.2}).observe(s);j.addEventListener("click",function(ev){var el=document.querySelector(j.getAttribute("href"));if(el){ev.preventDefault();el.scrollIntoView({behavior:"smooth",block:"start"})}})})();</script>
+
+<script>(function(){var a=document.getElementById("acct");if(a&&!a.value){a.value="tfsa";a.dispatchEvent(new Event("change",{bubbles:true}))}})();</script>
 </body>
 </html>
