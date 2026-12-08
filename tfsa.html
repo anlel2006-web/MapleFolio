@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#1769aa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e161d" media="(prefers-color-scheme: dark)"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TFSA contribution room calculator | MapleFolio</title>
+<meta name="description" content="Estimate your unused TFSA contribution room. Free and educational, not financial advice.">
+<meta name="theme-color" content="#1f6fb2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MapleFolio">
+<meta property="og:title" content="TFSA contribution room calculator | MapleFolio">
+<meta property="og:description" content="Estimate your unused TFSA contribution room. Free and educational, not financial advice.">
+<link rel="canonical" href="https://maplefolio.net/tfsa.html">
+<meta property="og:url" content="https://maplefolio.net/tfsa.html">
+<meta property="og:image" content="https://maplefolio.net/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://maplefolio.net/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍁%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f2f6fa;--panel:#ffffff;--ink:#12212e;--mute:#5a6b7a;--line:#d5dfe8;--acc:#1769aa;--acc2:#b45309;
+--c1:#1769aa;--c2:#c8963a;--c3:#2f9e8f;--c4:#b45309;--c5:#6a5acd;--c6:#8a98a5;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e161d;--panel:#15212b;--ink:#e8eff5;--mute:#9fb0bf;--line:#25333f;--acc:#5aaef0;--acc2:#f0a35c;--c1:#5aaef0;--c2:#e0b25a;--c3:#4cc2b2;--c4:#f0a35c;--c5:#9a8cf0;--c6:#7d8d99;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e161d;--panel:#15212b;--ink:#e8eff5;--mute:#9fb0bf;--line:#25333f;--acc:#5aaef0;--acc2:#f0a35c;--c1:#5aaef0;--c2:#e0b25a;--c3:#4cc2b2;--c4:#f0a35c;--c5:#9a8cf0;--c6:#7d8d99;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{border-top:6px solid var(--acc)}
+@media(pointer:coarse){.btn,input,select,.x{min-height:44px}}
+#fan text{font-size:15px}.legend{font-size:14px}
+.panel{border-radius:14px;border-color:transparent;box-shadow:0 1px 3px rgba(20,40,60,.1);padding:22px}.panel+.panel{margin-top:12px}.stats{border-color:transparent;box-shadow:0 1px 3px rgba(20,40,60,.1);border-radius:14px}.wrap{padding-top:36px}
+#sum{font-size:17px;line-height:1.55}
+details.sec{padding:0}details.sec>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;font:600 19px/1.2 Newsreader,Georgia,serif}details.sec>summary::-webkit-details-marker{display:none}details.sec>summary::after{content:"+";font:400 24px sans-serif;color:var(--mute)}details.sec[open]>summary::after{content:"–"}details.sec>.in{padding:0 22px 22px}
+details.panel summary{cursor:pointer;font-weight:600}#mkt{display:none}#btsec{display:none}details.sec>summary{padding:12px 18px;font-size:17px}#more-tools>.in{padding-top:0}#more-tools>.in>details.sec{box-shadow:none;border:1px solid var(--line);margin-top:10px}details.panel ol{margin:8px 0 0;padding-left:20px}
+h1{display:flex;align-items:center;gap:10px}
+.leaf{width:1.15em;height:1.15em;flex:none;fill:var(--acc)}
+.leaf .lf{fill:var(--acc);stroke:var(--acc);stroke-width:3;stroke-linejoin:round}
+.leaf .tr{fill:none;stroke:var(--panel);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;animation:mfdraw 1.2s cubic-bezier(.3,.7,.2,1) .4s both}
+.leaf .tp{fill:var(--panel);transform-box:fill-box;transform-origin:center;animation:mftip .4s ease-out 1.5s both}
+@keyframes mfdraw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes mftip{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.leaf .tr,.leaf .tp{animation:none}.leaf .tr{stroke-dasharray:none}}
+.maple{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:2px 10px;margin:0 0 10px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 18px 48px}
+h1{font:600 clamp(28px,5vw,40px)/1.1 Newsreader,Georgia,serif;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 24px;max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.panel+.panel{margin-top:12px}
+h2{font:600 19px/1.2 Newsreader,Georgia,serif;margin:0 0 12px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+input,select,button{font:inherit;color:var(--ink)}
+input,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.hold{display:grid;grid-template-columns:1fr 78px 30px;gap:8px;margin-bottom:8px;align-items:center}
+.x{background:none;border:1px solid var(--line);border-radius:6px;height:34px;cursor:pointer;color:var(--mute)}
+.x:hover{color:var(--acc2);border-color:var(--acc2)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 11px;cursor:pointer;font-size:13px}
+.btn:hover{border-color:var(--acc)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+.tot{font-size:13px;margin-top:10px;color:var(--mute)}.tot b{color:var(--ink)}.tot.bad b{color:var(--acc2)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:18px;overflow:hidden}
+.stat{padding:14px 16px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat .v{font:600 28px/1.1 Newsreader,Georgia,serif}
+.stat .k{font-size:13px;color:var(--mute)}
+.chart{width:100%;height:auto;display:block}
+.chart text{fill:var(--mute);font:11px "Instrument Sans",sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:6px}
+.sw{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:640px){.bars{grid-template-columns:1fr}}
+.bar{display:grid;grid-template-columns:96px 1fr 44px;gap:8px;align-items:center;font-size:13px;margin-bottom:7px}
+.track{height:10px;background:var(--bg);border-radius:5px;overflow:hidden}
+.fill{height:100%;border-radius:5px}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.notes p{margin:0 0 9px;padding-left:12px;border-left:3px solid var(--acc)}
+.notes p.w{border-color:var(--acc2)}
+.fine{font-size:12px;color:var(--mute);margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}th{color:var(--mute);font-weight:500}
+.scroll{overflow-x:auto}
+.pies{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.pie{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.pie.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.pie svg{display:block;width:100%;max-width:170px;margin:0 auto 8px}
+.lg{display:flex;flex-wrap:wrap;gap:3px 10px;justify-content:center;font-size:12px;color:var(--mute)}
+.lg .sw{margin-right:4px}
+#src summary{cursor:pointer;font:600 15px Newsreader,Georgia,serif;margin-bottom:6px}#src summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}#src{font-size:11px;line-height:1.35;padding:12px 16px}#src h2{font-size:15px;margin-bottom:6px}#src .fine{font-size:11px;margin-bottom:6px}#src a{color:var(--acc)}#src ul{padding-left:16px;margin:3px 0 8px}#src li{margin-bottom:2px;font-size:11px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}.hd-l{flex:1 1 380px;min-width:0}.hd-r{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding-top:4px}
+details.mini{position:relative}details.mini>summary{cursor:pointer;list-style:none;font:600 13px/1 'Instrument Sans',system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);white-space:nowrap}details.mini>summary::-webkit-details-marker{display:none}details.mini>summary::after{content:" \25BE";color:var(--mute)}details.mini[open]>summary::after{content:" \25B4"}details.mini>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+details.mini>.mc{position:absolute;right:0;top:calc(100% + 6px);width:min(340px,86vw);z-index:20;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:12px 16px;font-size:13px;line-height:1.45}details.mini .mc ol{margin:0;padding-left:18px}details.mini .mc p{margin:8px 0 0}
+.wrap{position:relative;z-index:1}
+.hd-r .btn{font:600 13px/1 'Instrument Sans',system-ui,sans-serif;padding:8px 12px;border-radius:999px;background:var(--panel);color:var(--ink);white-space:nowrap}.hd-r .btn:hover{border-color:var(--acc);color:var(--acc)}
+.wrap{padding-top:26px}.hd{margin-bottom:6px}.sub{margin-bottom:18px}
+.foot{max-width:1120px;margin:0 auto;padding:0 18px 40px;position:relative;z-index:1;font-size:12px;line-height:1.5;color:var(--mute)}.foot hr{border:0;border-top:1px solid var(--line);margin:0 0 14px}.disc{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 16px;margin:0 0 18px;color:var(--ink);font-size:13px;line-height:1.55}.disc h2{font-size:15px;margin:0 0 8px}.disc p{margin:0 0 8px}.disc p:last-child{margin:0}.social{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:0 0 18px}.social .sl{flex-basis:100%;text-align:center;font-size:13px;font-weight:600;color:var(--ink);margin:0 0 2px}.social a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--acc);font-size:13px;font-weight:600;text-decoration:none;transition:transform .15s,border-color .15s,box-shadow .15s}.social a:hover,.social a:focus-visible{border-color:var(--acc);box-shadow:0 2px 10px rgba(23,105,170,.18);transform:translateY(-1px)}.social svg{width:18px;height:18px;flex:none}
+.welcome{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.welcome[hidden]{display:none}.welcome p{margin:0;flex:1 1 300px;font-size:14px;line-height:1.45}
+.swipe{display:none;margin-top:6px}
+@media(max-width:640px){
+.wrap{padding-left:14px;padding-right:14px}
+.panel{padding:16px}
+.sub{max-width:none}
+.hd-r{width:100%;justify-content:flex-start;position:relative}
+details.mini{position:static}
+details.mini>.mc{left:0;right:0;width:auto}
+.hd-r .btn,details.mini>summary{padding:11px 14px}
+.cw .chart,#bt svg.chart{min-width:560px}
+#bt{overflow-x:auto}
+.swipe{display:block}
+.foot{padding-left:14px;padding-right:14px}
+}
+@media(max-width:480px){.row3{grid-template-columns:1fr 1fr}.pies{grid-template-columns:repeat(2,1fr)}}
+
+html{-webkit-text-size-adjust:100%}button,.btn,summary,a{touch-action:manipulation}
+#jump{display:none}
+@media(max-width:860px){
+#jump{display:block;position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--acc);color:var(--bg);font:600 14px/1 'Instrument Sans',system-ui,sans-serif;padding:13px 18px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+}
+@media(max-width:640px){
+input,select{font-size:16px}
+body{font-size:16px}
+.fine,.tot,label{font-size:13px}
+.fine{line-height:1.5}
+#src,#src li,#src .fine{font-size:12px}
+.hold{grid-template-columns:minmax(0,1fr) 72px 44px}
+.x{width:44px}
+details.sec>summary{padding:14px 16px;font-size:18px}
+details.sec>.in{padding:0 16px 16px}
+.panel{padding:14px}
+.stat{padding:12px}.stat .v{font-size:24px}
+.stats{margin-bottom:14px}
+#sum{font-size:16px}
+.btns .btn{flex:1 1 auto;text-align:center}
+.wrap{padding-bottom:84px}
+h1{font-size:30px}
+.social a{flex:1 1 40%;justify-content:center}
+}
+
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 12px;align-items:end}
+.fg>div{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.fg label{display:flex;align-items:flex-end;min-height:2.7em;margin-bottom:4px;line-height:1.25}
+.fg input{height:42px;width:100%;padding:0 10px;font-size:16px}
+</style>
+<style id="mf-pro">
+/* MapleFolio professional polish layer: overrides only, no logic changes */
+:root{--sh1:0 1px 2px rgba(15,35,55,.06),0 1px 1px rgba(15,35,55,.04);--sh2:0 4px 16px rgba(15,35,55,.08),0 1px 3px rgba(15,35,55,.05);--r:12px;--ring:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:color-mix(in srgb,var(--acc) 25%,transparent)}
+body{border-top:0;background:var(--bg);font-feature-settings:"tnum" 1,"cv11" 1;letter-spacing:.005em}
+body::before{content:"";display:block;height:3px;background:linear-gradient(90deg,var(--acc),var(--c3) 60%,var(--c2))}
+.wrap{padding-top:34px}
+/* header */
+h1{font-weight:600;letter-spacing:-.02em;font-size:clamp(30px,4.6vw,42px)}
+.sub{font-size:16px;line-height:1.55;color:var(--mute)}
+.maple{font-size:11px;letter-spacing:.09em;font-weight:600;border:0;background:color-mix(in srgb,var(--acc) 10%,transparent);padding:5px 11px;margin-bottom:14px}
+.hd-r .btn,details.mini>summary{font-size:12.5px;font-weight:600;border-radius:8px;padding:9px 13px;box-shadow:var(--sh1);transition:border-color .15s,box-shadow .15s,transform .15s}
+.hd-r .btn:hover,details.mini>summary:hover{box-shadow:var(--sh2);transform:translateY(-1px)}
+details.mini>.mc{border-radius:var(--r);box-shadow:0 12px 32px rgba(15,35,55,.18)}
+/* notice bar */
+#mf-note{border:1px solid var(--line)!important;border-left:3px solid var(--acc)!important;border-radius:8px!important;font-size:12.5px!important;box-shadow:var(--sh1)}
+/* cards */
+.panel,.stats,.welcome,.pie{border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh1)}
+.panel{padding:24px}.panel+.panel{margin-top:16px}
+.grid{gap:24px}
+h2{font-size:20px;letter-spacing:-.01em;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+details.sec>summary{font-size:17px;padding:15px 20px;cursor:pointer;transition:background .15s;border-radius:var(--r)}
+details.sec>summary:hover{background:color-mix(in srgb,var(--acc) 5%,transparent)}
+details.sec>summary::after{font-size:20px;color:var(--acc)}
+details.sec[open]>summary{border-bottom:1px solid var(--line);border-bottom-left-radius:0;border-bottom-right-radius:0}
+details.sec>.in{padding:18px 20px 22px}
+/* forms */
+label{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+input,select{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:40px;transition:border-color .15s,box-shadow .15s}
+input:hover,select:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+input:focus,select:focus,input:focus-visible,select:focus-visible,button:focus-visible{outline:0;border-color:var(--acc);box-shadow:var(--ring)}
+.btn{border-radius:8px;padding:8px 14px;font-weight:500;transition:all .15s}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.main{box-shadow:0 1px 2px rgba(15,35,55,.2);color:#fff}
+.btn.main:hover{color:#fff;filter:brightness(1.08);transform:translateY(-1px)}
+.x{border-radius:8px}
+/* results */
+#sum{font-size:16.5px;line-height:1.6;border-left:3px solid var(--acc)}
+.stats{margin-bottom:24px}
+.stat{padding:18px 20px}
+.stat .k{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;order:-1}
+.stat .v{font-size:30px;letter-spacing:-.02em;margin-top:6px}
+.chart text{font-size:11.5px}
+.legend{font-size:13px}
+table{font-size:13px}
+th{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid var(--line);padding:9px 6px}
+td{padding:9px 6px}
+tbody tr:hover td{background:color-mix(in srgb,var(--acc) 5%,transparent)}
+.pie.on{box-shadow:0 0 0 2px var(--acc)}
+.track{height:8px;border-radius:4px}.fill{border-radius:4px}
+.notes p{border-left-width:2px}
+/* footer */
+.foot{font-size:12px;padding-bottom:56px}
+.foot hr{margin-bottom:20px}
+.disc{border-radius:var(--r)}
+@media(max-width:640px){.panel{padding:18px}.grid{gap:16px}h2{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style id="mf-nav-css">
+.mf-nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh1);width:fit-content;max-width:100%}
+.mf-nav a{font:600 13px/1 'Instrument Sans',system-ui,sans-serif;color:var(--mute);text-decoration:none;padding:10px 14px;border-radius:7px;transition:background .15s,color .15s;white-space:nowrap}
+.mf-nav a:hover{color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.mf-nav a[aria-current=page]{background:var(--acc);color:#fff}
+.mf-nav a:focus-visible{outline:0;box-shadow:var(--ring)}
+h1 a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px}
+.page-one{max-width:760px;margin:0 auto}
+@media(max-width:640px){.mf-nav{width:100%}.mf-nav a{flex:1 1 auto;text-align:center;padding:12px 10px}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" viewBox="0 0 100 100" style="position:fixed;right:-70px;bottom:-70px;width:540px;height:540px;z-index:0;pointer-events:none;opacity:.045;fill:var(--acc)"><polygon points="50,2 60,20 68,15 66,38 80,32 76,42 98,48 88,60 92,66 78,72 80,78 56,76 56,98 44,98 44,76 20,78 22,72 8,66 12,60 2,48 24,42 20,32 34,38 32,15 40,20"/></svg>
+<div class="wrap"><div class="page-one">
+<nav class="mf-nav" aria-label="Calculators"><a href="index.html">Portfolio planner</a><a href="tfsa.html" aria-current="page">TFSA room</a><a href="rrsp.html">RRSP calculator</a></nav>
+<h1><a href="index.html"><svg class="leaf" viewBox="-2 -2 104 104" aria-hidden="true"><polygon class="lf" points="50,2 60,20 68,15 66,38 80,32 76,42 98,48 88,60 92,66 78,72 80,78 56,76 56,98 44,98 44,76 20,78 22,72 8,66 12,60 2,48 24,42 20,32 34,38 32,15 40,20"/><polyline class="tr" pathLength="100" points="28,64 42,52 52,58 72,36"/><circle class="tp" cx="72" cy="36" r="4.2"/></svg>MapleFolio</a></h1>
+<p class="sub">Estimate your unused TFSA contribution room.</p>
+<section class="panel" id="tfsa-calc"><h2>TFSA contribution room</h2><p class="fine" style="margin-top:0">Estimate your unused TFSA room. Nothing you type leaves this page.</p><div class="fg"><div><label for="tc-birth">Birth year</label><input id="tc-birth" type="number" inputmode="numeric" value="1995" min="1900" max="2026"></div><div><label for="tc-res">Became a resident (year)</label><input id="tc-res" type="number" inputmode="numeric" placeholder="Optional" min="2009" max="2026"></div><div><label for="tc-con">Total contributions, all TFSAs ($)</label><input id="tc-con" type="text" inputmode="numeric" value="0"></div><div><label for="tc-wd" id="tc-l-wd">Withdrawals before 2026 ($)</label><input id="tc-wd" type="text" inputmode="numeric" value="0"></div><div><label for="tc-wd26" id="tc-l-w26">Withdrawals in 2026 ($)</label><input id="tc-wd26" type="text" inputmode="numeric" value="0"></div></div><p class="fine">Count every TFSA at every bank or broker. Contributions are money you put in, not account value. Room starts the year you turn 18 (2009 earliest) and counts only years you lived in Canada.</p><div style="text-align:center;margin:14px 0"><div class="fine" style="margin:0">Estimated room available now</div><div id="tc-room" style="font:700 34px/1.2 Newsreader,Georgia,serif;color:var(--acc)">$0</div><div id="tc-sub" class="fine" style="margin:4px 0 0"></div></div><div id="tc-rows" class="fine" style="font-size:13px;color:var(--ink)"></div><div id="tc-warn" style="color:var(--acc2);font-size:13px;margin-top:8px"></div><p id="tc-roll" class="fine" style="color:var(--acc2)"></p><details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px;color:var(--mute)">How room is counted</summary><ul class="fine" style="margin:8px 0 0;padding-left:18px"><li>Contributions use up room right away. Withdrawals are added back on January 1 of the next year, not right away.</li><li>Investment gains and losses do not change your room. Only what you put in and take out counts, so a loss never gives you room back.</li><li>Going over your room costs 1% of the highest excess amount in each month, from the first dollar. TFSAs have no $2,000 buffer.</li></ul></details><p class="fine"><b>CRA’s numbers can lag</b> (banks report once a year), so keep your own record. Your official room is in CRA My Account. Not financial advice.</p><p class="fine">The 2027 limit is not included.</p></section>
+</div></div>
+<footer class="foot"><hr><section class="disc" id="disclosures" aria-labelledby="disc-h"><h2 id="disc-h">Disclosures</h2><p><b>Not advice, not a registrant.</b> MapleFolio is an educational tool. It and its author are not registered as an investment adviser or dealer, give no personal advice, and do not arrange trades. Examples and calculations are illustrations.</p><p><b>No compensation.</b> MapleFolio is free, with no sponsors, ads, affiliate or referral deals, and no company named here paid to be included. If that changes, it will be disclosed first, on the page or video it affects, naming the company and the kind of payment.</p></section><nav class="social" aria-label="MapleFolio on social media"><span class="sl">Follow MapleFolio</span><a href="https://www.tiktok.com/@maplefolio.net" target="_blank" rel="noopener noreferrer" aria-label="MapleFolio on TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.1 4.2 5 4.4"/></svg>TikTok</a><a href="https://www.instagram.com/maplefolio.ca" target="_blank" rel="noopener noreferrer" aria-label="MapleFolio on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a><a href="https://www.youtube.com/@maplefolio" target="_blank" rel="noopener noreferrer" aria-label="MapleFolio on YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor" stroke="none"/></svg>YouTube</a><a href="https://www.facebook.com/profile.php?id=100069758487277" target="_blank" rel="noopener noreferrer" aria-label="MapleFolio on Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 21v-8h2.7l.5-3.2h-3.2V7.9c0-.9.4-1.6 1.7-1.6h1.6V3.5c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.3H8.5V13h2.8v8"/></svg>Facebook</a></nav><p style="margin:0">Made in Canada. Educational estimates only, not financial, tax or investment advice. Projections use editable long-run assumptions; past results do not predict future returns. Check current tax rules and your contribution room.</p></footer>
+<script>(function(){var L={2009:5000,2010:5000,2011:5000,2012:5000,2013:5500,2014:5500,2015:10000,2016:5500,2017:5500,2018:5500,2019:6000,2020:6000,2021:6000,2022:6000,2023:6500,2024:7000,2025:7000,2026:7000};var g=function(i){return document.getElementById(i)};var fm=function(n){return(n<0?"-":"")+"$"+Math.abs(Math.round(n)).toLocaleString("en-CA")};var nv=function(i){return parseFloat(String(g(i).value).replace(/[^0-9.]/g,""))||0};var rw=function(a,b){return"<div style='display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)'><span>"+a+"</span><b>"+b+"</b></div>"};
+var LASTY=Math.max.apply(null,Object.keys(L).map(Number));
+g("tc-l-wd").textContent="Withdrawals before "+LASTY+" ($)";g("tc-l-w26").textContent="Withdrawals in "+LASTY+" ($)";
+function calc(){
+var birth=nv("tc-birth"),res=nv("tc-res"),con=nv("tc-con"),wd=nv("tc-wd"),w=nv("tc-wd26");
+var cy=new Date().getFullYear(),rolled=cy>LASTY;
+var st=Math.max(2009,birth+18,res||0),cum=0,y;for(y=st;y<=LASTY;y++)cum+=L[y];
+var base=cum-con+wd;
+var e0=Math.max(0,-base),q=Math.min(w,e0),back=w-q;
+var room=rolled?base+back:base;
+var excess=rolled?Math.max(0,-room):e0-q;
+g("tc-room").textContent=fm(Math.max(room,0));
+g("tc-sub").textContent=st>LASTY?"Not eligible to accrue room yet.":(excess>0?"You may be over-contributed by "+fm(excess):"Eligible since "+st+" ("+LASTY+" limit: "+fm(L[LASTY])+")");
+var r=rw(st>LASTY?"Annual limits, added up":"Annual limits since "+st+", added up",fm(cum))+rw("Less: contributions, all TFSAs","-"+fm(con))+rw("Plus: withdrawals from earlier years",fm(wd));
+if(rolled){r+=rw("Plus: "+LASTY+" withdrawals, added back Jan 1, "+(LASTY+1),fm(back));if(q>0)r+=rw("Withdrawals that removed an excess (not added back)",fm(q));r+=rw("Room available now (before the "+cy+" limit)",fm(room))}
+else{if(base<0){r+=rw("Over your room",fm(e0));if(q>0)r+=rw("Less: "+LASTY+" withdrawals that removed the excess (not added back)","-"+fm(q));r+=rw("Excess still in your TFSAs",fm(excess))}else r+=rw("Room available now",fm(base));
+if(back>0)r+=rw(LASTY+" withdrawals, added back Jan 1, "+(LASTY+1),fm(back))}
+g("tc-rows").innerHTML=r;
+var t="";
+if(excess>0){t="Excess in your TFSAs: "+fm(excess)+". The CRA charges 1% of the highest excess in each month, from the first dollar (there is no $2,000 buffer for TFSAs), so about "+fm(excess*.01)+" a month at this level. It applies for the whole month even if you remove the excess later that month, and it is higher if the excess was bigger earlier in the month. Withdraw the excess as soon as you can; new room on January 1 can also absorb it."}
+else if(room>0&&!rolled){t="Unused room carries forward, so there is no deadline to use it."}
+if(q>0)t+=(t?" ":"")+"Your "+LASTY+" withdrawals already removed "+fm(q)+" of the excess, and that part is not added back to your room.";
+g("tc-warn").textContent=t;
+g("tc-roll").textContent=rolled?"It is now "+cy+", but this calculator only has dollar limits through "+LASTY+". The "+cy+" limit is not included: add it to the room shown above once CRA announces it.":"";
+}
+["tc-birth","tc-res","tc-con","tc-wd","tc-wd26"].forEach(function(i){g(i).addEventListener("input",function(){if(i.indexOf("tc-con")===0||i==="tc-wd"||i==="tc-wd26"){var d=String(g(i).value).replace(/[^0-9]/g,"");g(i).value=d?Number(d).toLocaleString("en-CA"):""}calc()})});calc()})();</script>
+</body>
+</html>

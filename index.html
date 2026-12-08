@@ -147,10 +147,80 @@ h1{font-size:30px}
 .fg label{display:flex;align-items:flex-end;min-height:2.7em;margin-bottom:4px;line-height:1.25}
 .fg input{height:42px;width:100%;padding:0 10px;font-size:16px}
 </style>
+<style id="mf-pro">
+/* MapleFolio professional polish layer: overrides only, no logic changes */
+:root{--sh1:0 1px 2px rgba(15,35,55,.06),0 1px 1px rgba(15,35,55,.04);--sh2:0 4px 16px rgba(15,35,55,.08),0 1px 3px rgba(15,35,55,.05);--r:12px;--ring:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:color-mix(in srgb,var(--acc) 25%,transparent)}
+body{border-top:0;background:var(--bg);font-feature-settings:"tnum" 1,"cv11" 1;letter-spacing:.005em}
+body::before{content:"";display:block;height:3px;background:linear-gradient(90deg,var(--acc),var(--c3) 60%,var(--c2))}
+.wrap{padding-top:34px}
+/* header */
+h1{font-weight:600;letter-spacing:-.02em;font-size:clamp(30px,4.6vw,42px)}
+.sub{font-size:16px;line-height:1.55;color:var(--mute)}
+.maple{font-size:11px;letter-spacing:.09em;font-weight:600;border:0;background:color-mix(in srgb,var(--acc) 10%,transparent);padding:5px 11px;margin-bottom:14px}
+.hd-r .btn,details.mini>summary{font-size:12.5px;font-weight:600;border-radius:8px;padding:9px 13px;box-shadow:var(--sh1);transition:border-color .15s,box-shadow .15s,transform .15s}
+.hd-r .btn:hover,details.mini>summary:hover{box-shadow:var(--sh2);transform:translateY(-1px)}
+details.mini>.mc{border-radius:var(--r);box-shadow:0 12px 32px rgba(15,35,55,.18)}
+/* notice bar */
+#mf-note{border:1px solid var(--line)!important;border-left:3px solid var(--acc)!important;border-radius:8px!important;font-size:12.5px!important;box-shadow:var(--sh1)}
+/* cards */
+.panel,.stats,.welcome,.pie{border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh1)}
+.panel{padding:24px}.panel+.panel{margin-top:16px}
+.grid{gap:24px}
+h2{font-size:20px;letter-spacing:-.01em;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+details.sec>summary{font-size:17px;padding:15px 20px;cursor:pointer;transition:background .15s;border-radius:var(--r)}
+details.sec>summary:hover{background:color-mix(in srgb,var(--acc) 5%,transparent)}
+details.sec>summary::after{font-size:20px;color:var(--acc)}
+details.sec[open]>summary{border-bottom:1px solid var(--line);border-bottom-left-radius:0;border-bottom-right-radius:0}
+details.sec>.in{padding:18px 20px 22px}
+/* forms */
+label{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+input,select{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:40px;transition:border-color .15s,box-shadow .15s}
+input:hover,select:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+input:focus,select:focus,input:focus-visible,select:focus-visible,button:focus-visible{outline:0;border-color:var(--acc);box-shadow:var(--ring)}
+.btn{border-radius:8px;padding:8px 14px;font-weight:500;transition:all .15s}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.main{box-shadow:0 1px 2px rgba(15,35,55,.2);color:#fff}
+.btn.main:hover{color:#fff;filter:brightness(1.08);transform:translateY(-1px)}
+.x{border-radius:8px}
+/* results */
+#sum{font-size:16.5px;line-height:1.6;border-left:3px solid var(--acc)}
+.stats{margin-bottom:24px}
+.stat{padding:18px 20px}
+.stat .k{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;order:-1}
+.stat .v{font-size:30px;letter-spacing:-.02em;margin-top:6px}
+.chart text{font-size:11.5px}
+.legend{font-size:13px}
+table{font-size:13px}
+th{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid var(--line);padding:9px 6px}
+td{padding:9px 6px}
+tbody tr:hover td{background:color-mix(in srgb,var(--acc) 5%,transparent)}
+.pie.on{box-shadow:0 0 0 2px var(--acc)}
+.track{height:8px;border-radius:4px}.fill{border-radius:4px}
+.notes p{border-left-width:2px}
+/* footer */
+.foot{font-size:12px;padding-bottom:56px}
+.foot hr{margin-bottom:20px}
+.disc{border-radius:var(--r)}
+@media(max-width:640px){.panel{padding:18px}.grid{gap:16px}h2{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style id="mf-nav-css">
+.mf-nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh1);width:fit-content;max-width:100%}
+.mf-nav a{font:600 13px/1 'Instrument Sans',system-ui,sans-serif;color:var(--mute);text-decoration:none;padding:10px 14px;border-radius:7px;transition:background .15s,color .15s;white-space:nowrap}
+.mf-nav a:hover{color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.mf-nav a[aria-current=page]{background:var(--acc);color:#fff}
+.mf-nav a:focus-visible{outline:0;box-shadow:var(--ring)}
+h1 a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px}
+.page-one{max-width:760px;margin:0 auto}
+@media(max-width:640px){.mf-nav{width:100%}.mf-nav a{flex:1 1 auto;text-align:center;padding:12px 10px}}
+</style>
 </head>
 <body>
 <svg aria-hidden="true" viewBox="0 0 100 100" style="position:fixed;right:-70px;bottom:-70px;width:540px;height:540px;z-index:0;pointer-events:none;opacity:.045;fill:var(--acc)"><polygon points="50,2 60,20 68,15 66,38 80,32 76,42 98,48 88,60 92,66 78,72 80,78 56,76 56,98 44,98 44,76 20,78 22,72 8,66 12,60 2,48 24,42 20,32 34,38 32,15 40,20"/></svg>
 <div class="wrap">
+<nav class="mf-nav" aria-label="Calculators"><a href="index.html" aria-current="page">Portfolio planner</a><a href="tfsa.html">TFSA room</a><a href="rrsp.html">RRSP calculator</a></nav>
 <div class="hd"><div class="hd-l">
 <div class="maple">TFSA · RRSP · TSX ready</div>
 <h1><svg class="leaf" viewBox="-2 -2 104 104" aria-hidden="true"><polygon class="lf" points="50,2 60,20 68,15 66,38 80,32 76,42 98,48 88,60 92,66 78,72 80,78 56,76 56,98 44,98 44,76 20,78 22,72 8,66 12,60 2,48 24,42 20,32 34,38 32,15 40,20"/><polyline class="tr" pathLength="100" points="28,64 42,52 52,58 72,36"/><circle class="tp" cx="72" cy="36" r="4.2"/></svg>MapleFolio</h1>
@@ -163,8 +233,8 @@ h1{font-size:30px}
 <div class="welcome" id="welcome" hidden><p><b>New here?</b> Try an example mix (an illustration, not a suggestion), then change anything.</p><div class="btns" style="margin:0"><button class="btn" data-t="All-in-one equity">All-in-one equity</button><button class="btn" data-t="Balanced all-in-one">Balanced all-in-one</button><button class="btn" data-t="Canadian core">Canadian core</button><button class="btn" id="wx" aria-label="Dismiss welcome message">Dismiss</button></div></div>
 <div class="grid">
 <div>
-<details class="panel sec" id="tfsa-calc"><summary>TFSA contribution room</summary><div class="in"><p class="fine" style="margin-top:0">Estimate your unused TFSA room. Nothing you type leaves this page.</p><div class="fg"><div><label for="tc-birth">Birth year</label><input id="tc-birth" type="number" inputmode="numeric" value="1995" min="1900" max="2026"></div><div><label for="tc-res">Became a resident (year)</label><input id="tc-res" type="number" inputmode="numeric" placeholder="Optional" min="2009" max="2026"></div><div><label for="tc-con">Total contributions, all TFSAs ($)</label><input id="tc-con" type="text" inputmode="numeric" value="0"></div><div><label for="tc-wd" id="tc-l-wd">Withdrawals before 2026 ($)</label><input id="tc-wd" type="text" inputmode="numeric" value="0"></div><div><label for="tc-wd26" id="tc-l-w26">Withdrawals in 2026 ($)</label><input id="tc-wd26" type="text" inputmode="numeric" value="0"></div></div><p class="fine">Count every TFSA at every bank or broker. Contributions are money you put in, not account value. Room starts the year you turn 18 (2009 earliest) and counts only years you lived in Canada.</p><div style="text-align:center;margin:14px 0"><div class="fine" style="margin:0">Estimated room available now</div><div id="tc-room" style="font:700 34px/1.2 Newsreader,Georgia,serif;color:var(--acc)">$0</div><div id="tc-sub" class="fine" style="margin:4px 0 0"></div></div><div id="tc-rows" class="fine" style="font-size:13px;color:var(--ink)"></div><div id="tc-warn" style="color:var(--acc2);font-size:13px;margin-top:8px"></div><p id="tc-roll" class="fine" style="color:var(--acc2)"></p><details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px;color:var(--mute)">How room is counted</summary><ul class="fine" style="margin:8px 0 0;padding-left:18px"><li>Contributions use up room right away. Withdrawals are added back on January 1 of the next year, not right away.</li><li>Investment gains and losses do not change your room. Only what you put in and take out counts, so a loss never gives you room back.</li><li>Going over your room costs 1% of the highest excess amount in each month, from the first dollar. TFSAs have no $2,000 buffer.</li></ul></details><p class="fine"><b>CRA’s numbers can lag</b> (banks report once a year), so keep your own record. Your official room is in CRA My Account. Not financial advice.</p><p class="fine">The 2027 limit is not included.</p></div></details>
-<details class="panel sec" id="rrsp-calc"><summary>RRSP calculator</summary><div class="in" id="rr-in"></div></details>
+
+
 <section class="panel">
 <h2>Your portfolios</h2><div class="btns" id="tabs" style="margin:0 0 14px"></div>
 <div class="row3">
@@ -243,32 +313,7 @@ h1{font-size:30px}
 </div>
 </div>
 </div>
-<script>(function(){var L={2009:5000,2010:5000,2011:5000,2012:5000,2013:5500,2014:5500,2015:10000,2016:5500,2017:5500,2018:5500,2019:6000,2020:6000,2021:6000,2022:6000,2023:6500,2024:7000,2025:7000,2026:7000};var g=function(i){return document.getElementById(i)};var fm=function(n){return(n<0?"-":"")+"$"+Math.abs(Math.round(n)).toLocaleString("en-CA")};var nv=function(i){return parseFloat(String(g(i).value).replace(/[^0-9.]/g,""))||0};var rw=function(a,b){return"<div style='display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)'><span>"+a+"</span><b>"+b+"</b></div>"};
-var LASTY=Math.max.apply(null,Object.keys(L).map(Number));
-g("tc-l-wd").textContent="Withdrawals before "+LASTY+" ($)";g("tc-l-w26").textContent="Withdrawals in "+LASTY+" ($)";
-function calc(){
-var birth=nv("tc-birth"),res=nv("tc-res"),con=nv("tc-con"),wd=nv("tc-wd"),w=nv("tc-wd26");
-var cy=new Date().getFullYear(),rolled=cy>LASTY;
-var st=Math.max(2009,birth+18,res||0),cum=0,y;for(y=st;y<=LASTY;y++)cum+=L[y];
-var base=cum-con+wd;
-var e0=Math.max(0,-base),q=Math.min(w,e0),back=w-q;
-var room=rolled?base+back:base;
-var excess=rolled?Math.max(0,-room):e0-q;
-g("tc-room").textContent=fm(Math.max(room,0));
-g("tc-sub").textContent=st>LASTY?"Not eligible to accrue room yet.":(excess>0?"You may be over-contributed by "+fm(excess):"Eligible since "+st+" ("+LASTY+" limit: "+fm(L[LASTY])+")");
-var r=rw(st>LASTY?"Annual limits, added up":"Annual limits since "+st+", added up",fm(cum))+rw("Less: contributions, all TFSAs","-"+fm(con))+rw("Plus: withdrawals from earlier years",fm(wd));
-if(rolled){r+=rw("Plus: "+LASTY+" withdrawals, added back Jan 1, "+(LASTY+1),fm(back));if(q>0)r+=rw("Withdrawals that removed an excess (not added back)",fm(q));r+=rw("Room available now (before the "+cy+" limit)",fm(room))}
-else{if(base<0){r+=rw("Over your room",fm(e0));if(q>0)r+=rw("Less: "+LASTY+" withdrawals that removed the excess (not added back)","-"+fm(q));r+=rw("Excess still in your TFSAs",fm(excess))}else r+=rw("Room available now",fm(base));
-if(back>0)r+=rw(LASTY+" withdrawals, added back Jan 1, "+(LASTY+1),fm(back))}
-g("tc-rows").innerHTML=r;
-var t="";
-if(excess>0){t="Excess in your TFSAs: "+fm(excess)+". The CRA charges 1% of the highest excess in each month, from the first dollar (there is no $2,000 buffer for TFSAs), so about "+fm(excess*.01)+" a month at this level. It applies for the whole month even if you remove the excess later that month, and it is higher if the excess was bigger earlier in the month. Withdraw the excess as soon as you can; new room on January 1 can also absorb it."}
-else if(room>0&&!rolled){t="Unused room carries forward, so there is no deadline to use it."}
-if(q>0)t+=(t?" ":"")+"Your "+LASTY+" withdrawals already removed "+fm(q)+" of the excess, and that part is not added back to your room.";
-g("tc-warn").textContent=t;
-g("tc-roll").textContent=rolled?"It is now "+cy+", but this calculator only has dollar limits through "+LASTY+". The "+cy+" limit is not included: add it to the room shown above once CRA announces it.":"";
-}
-["tc-birth","tc-res","tc-con","tc-wd","tc-wd26"].forEach(function(i){g(i).addEventListener("input",function(){if(i.indexOf("tc-con")===0||i==="tc-wd"||i==="tc-wd26"){var d=String(g(i).value).replace(/[^0-9]/g,"");g(i).value=d?Number(d).toLocaleString("en-CA"):""}calc()})});calc()})();</script><footer class="foot"><hr><section class="disc" id="disclosures" aria-labelledby="disc-h"><h2 id="disc-h">Disclosures</h2><p><b>Not advice, not a registrant.</b> MapleFolio is an educational tool. It and its author are not registered as an investment adviser or dealer, give no personal advice, and do not arrange trades. Examples and calculations are illustrations.</p><p><b>No compensation.</b> MapleFolio is free, with no sponsors, ads, affiliate or referral deals, and no company named here paid to be included. If that changes, it will be disclosed first, on the page or video it affects, naming the company and the kind of payment.</p></section><nav class="social" aria-label="MapleFolio on social media"><span class="sl">Follow MapleFolio</span><a href="https://www.tiktok.com/@maplefolio.net" target="_blank" rel="noopener noreferrer" aria-label="MapleFolio on TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.1 4.2 5 4.4"/></svg>TikTok</a><a href="https://www.instagram.com/maplefolio.ca" target="_blank" rel="noopener noreferrer" aria-label="MapleFolio on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a><a href="https://www.youtube.com/@maplefolio" target="_blank" rel="noopener noreferrer" aria-label="MapleFolio on YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor" stroke="none"/></svg>YouTube</a><a href="https://www.facebook.com/profile.php?id=100069758487277" target="_blank" rel="noopener noreferrer" aria-label="MapleFolio on Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 21v-8h2.7l.5-3.2h-3.2V7.9c0-.9.4-1.6 1.7-1.6h1.6V3.5c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.3H8.5V13h2.8v8"/></svg>Facebook</a></nav><p style="margin:0">Made in Canada. Educational estimates only, not financial, tax or investment advice. Projections use editable long-run assumptions; past results do not predict future returns. Check current tax rules and your contribution room.</p></footer>
+<footer class="foot"><hr><section class="disc" id="disclosures" aria-labelledby="disc-h"><h2 id="disc-h">Disclosures</h2><p><b>Not advice, not a registrant.</b> MapleFolio is an educational tool. It and its author are not registered as an investment adviser or dealer, give no personal advice, and do not arrange trades. Examples and calculations are illustrations.</p><p><b>No compensation.</b> MapleFolio is free, with no sponsors, ads, affiliate or referral deals, and no company named here paid to be included. If that changes, it will be disclosed first, on the page or video it affects, naming the company and the kind of payment.</p></section><nav class="social" aria-label="MapleFolio on social media"><span class="sl">Follow MapleFolio</span><a href="https://www.tiktok.com/@maplefolio.net" target="_blank" rel="noopener noreferrer" aria-label="MapleFolio on TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.1 4.2 5 4.4"/></svg>TikTok</a><a href="https://www.instagram.com/maplefolio.ca" target="_blank" rel="noopener noreferrer" aria-label="MapleFolio on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a><a href="https://www.youtube.com/@maplefolio" target="_blank" rel="noopener noreferrer" aria-label="MapleFolio on YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor" stroke="none"/></svg>YouTube</a><a href="https://www.facebook.com/profile.php?id=100069758487277" target="_blank" rel="noopener noreferrer" aria-label="MapleFolio on Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 21v-8h2.7l.5-3.2h-3.2V7.9c0-.9.4-1.6 1.7-1.6h1.6V3.5c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.3H8.5V13h2.8v8"/></svg>Facebook</a></nav><p style="margin:0">Made in Canada. Educational estimates only, not financial, tax or investment advice. Projections use editable long-run assumptions; past results do not predict future returns. Check current tax rules and your contribution room.</p></footer>
 <script>
 const E={
 VTI:["Vanguard Total US Market","Equity","US",.03,7.5,15.5,1.4],
@@ -532,44 +577,6 @@ document.getElementById("wx").addEventListener("click",close)})();
 </script>
 <a id="jump" href="#sum" aria-label="Jump between your mix and results">See results ↓</a>
 <script>(function(){var j=document.getElementById("jump"),s=document.getElementById("sum"),t=document.getElementById("tabs");if(!j||!s||!("IntersectionObserver" in window))return;var seen=false;new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen){j.textContent="Edit mix ↑";j.setAttribute("href","#tabs")}else{j.textContent="See results ↓";j.setAttribute("href","#sum")}},{threshold:0.2}).observe(s);j.addEventListener("click",function(ev){var el=document.querySelector(j.getAttribute("href"));if(el){ev.preventDefault();el.scrollIntoView({behavior:"smooth",block:"start"})}})})();</script>
-<script>(function(){
-var $=function(i){return document.getElementById(i)},N=function(i){var v=parseFloat(String($(i).value).replace(/,/g,""));return isFinite(v)?v:0},C=function(v){var d=String(v).replace(/[^\d]/g,"");return d?Number(d).toLocaleString("en-CA"):""},M=function(x){return "$"+Math.round(x).toLocaleString("en-CA")};
-var F={72:5.40,73:5.53,74:5.67,75:5.82,76:5.98,77:6.17,78:6.36,79:6.58,80:6.82,81:7.08,82:7.38,83:7.71,84:8.08,85:8.51,86:8.99,87:9.55,88:10.21,89:10.99,90:11.92,91:13.06,92:14.49,93:16.34,94:18.79};
-function fac(a){return a>=95?.2:(F[a]||0)/100}
-var G="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px";
-function fl(a){return '<div class="fg">'+a.map(function(f){return '<div><label for="'+f[0]+'">'+f[1]+'</label><input id="'+f[0]+'" '+(f[1].indexOf("($")>-1?'type="text" inputmode="numeric" data-m="1" value="'+C(f[2])+'"':'type="number" inputmode="decimal" min="0" step="any" value="'+f[2]+'"')+'></div>'}).join("")+'</div>'}
-var big='font:700 32px/1.2 Newsreader,Georgia,serif;color:var(--acc)';
-$("rr-in").innerHTML='<p class="fine" style="margin-top:0">Estimate what your RRSP could grow to, and how long it could last. Nothing you type leaves this page.</p><div class="btns" style="margin:0 0 12px"><button class="btn main" id="rr-b1" type="button">Saving</button><button class="btn" id="rr-b2" type="button">Withdrawing</button></div>'+
-'<div id="rr-p1">'+fl([["rr-age","Your age now",35],["rr-ret","Retire at age",65],["rr-bal","RRSP balance now ($)",20000],["rr-con","Contribute per year ($)",6000],["rr-rate","Yearly return (%)",6],["rr-inf","Inflation (%)",2],["rr-tax","Your tax rate (%)",30],["rr-inc","Last year’s income ($, optional)",80000]])+
-'<label style="display:flex;gap:8px;align-items:center;margin:10px 0;color:var(--ink)"><input type="checkbox" id="rr-reinv" checked style="width:auto">Reinvest the tax refund in the RRSP</label>'+
-'<div style="text-align:center;margin:12px 0"><div class="fine" style="margin:0">Projected at retirement</div><div id="rr-out" style="'+big+'"></div><div id="rr-real" class="fine" style="margin:2px 0 0"></div></div><div id="rr-rows" class="fine" style="font-size:13px;color:var(--ink)"></div><div id="rr-warn" style="color:var(--acc2);font-size:13px;margin-top:8px"></div></div>'+
-'<div id="rr-p2" hidden>'+fl([["rr-wbal","RRSP balance at start ($)",400000],["rr-wage","Start withdrawing at age",65],["rr-wend","Plan to age",90],["rr-wamt","Yearly withdrawal ($)",30000],["rr-wr","Yearly return (%)",4],["rr-wi","Inflation (%)",2],["rr-wt","Tax rate in retirement (%)",25]])+
-'<div class="btns" style="margin-top:8px"><button class="btn" id="rr-use" type="button">Use projected balance from Saving</button></div>'+
-'<div style="text-align:center;margin:12px 0"><div id="rr-wout" style="'+big+'"></div><div id="rr-wsub" class="fine" style="margin:2px 0 0"></div></div><div id="rr-wrows" class="fine" style="font-size:13px;color:var(--ink)"></div><div id="rr-wwarn" style="color:var(--acc2);font-size:13px;margin-top:8px"></div>'+
-'<details style="margin-top:12px"><summary style="cursor:pointer;font-size:13px;color:var(--mute)">One-time withdrawal: tax withheld</summary><div style="margin-top:8px;max-width:260px"><label for="rr-wh">Amount ($)</label><input id="rr-wh" type="text" inputmode="numeric" data-m="1" value="10,000"></div><p id="rr-whout" class="fine" style="color:var(--ink)"></p></details></div>'+
-'<details style="margin-top:12px"><summary style="cursor:pointer;font-size:13px;color:var(--mute)">How this works</summary><ul class="fine" style="margin:8px 0 0;padding-left:18px"><li>Contributions are made at the end of each year, with a constant return and a flat tax rate. Real returns vary and tax rates are progressive.</li><li>Yearly room is the lesser of 18% of last year’s income or $33,810 for 2026 ($35,390 for 2027). Unused room from earlier years and pension adjustments are not included: check CRA My Account.</li><li>You must close your RRSP or convert it to a RRIF by the end of the year you turn 71. This tool assumes a RRIF from then, with minimum withdrawals starting at 72.</li><li>Tax withheld on withdrawals is only a prepayment. You settle the real tax when you file, and a RRIF minimum has none withheld. Withholding rates shown are for outside Quebec; Quebec differs.</li></ul></details><p class="fine">Educational estimate, not financial or tax advice.</p>';
-function save(){var a=N("rr-age"),r=N("rr-ret"),b=N("rr-bal"),c=N("rr-con"),g=N("rr-rate")/100,inf=N("rr-inf")/100,t=N("rr-tax")/100,inc=N("rr-inc"),re=$("rr-reinv").checked,y=Math.max(0,Math.round(r-a)),ref=c*t,bal=b,i;
-for(i=0;i<y;i++)bal=bal*(1+g)+c+(re?ref:0);
-var put=c*y,rf=re?ref*y:0,gr=bal-b-put-rf;window.rrLast=bal;
-$("rr-out").textContent=M(bal);$("rr-real").textContent="about "+M(bal/Math.pow(1+inf,y))+" in today’s dollars, after "+y+" years";
-var rows=function(k,v){return '<div style="display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid var(--line)"><span>'+k+'</span><b>'+v+'</b></div>'};
-$("rr-rows").innerHTML=rows("Starting balance",M(b))+rows("Your contributions",M(put))+(re?rows("Tax refunds reinvested",M(rf)):"")+rows("Investment growth",M(gr))+(re?"":rows("Tax refunds, not invested",M(ref*y)));
-var room=Math.min(.18*inc,33810),w="";
-if(inc>0&&c>room)w="Your yearly amount is above the new room that income would earn (about "+M(room)+" a year). Unused room from earlier years may cover it: check CRA My Account. Going over your room by more than $2,000 costs 1% a month.";
-if(r<=a)w=(w?w+" ":"")+"Retirement age should be above your current age.";
-$("rr-warn").textContent=w}
-function sim(s,a0,e,g,inf,w0){var bal=s,k=0,f=null,a;for(a=a0;a<e;a++,k++){var w=w0*Math.pow(1+inf,k),mn=fac(a)*bal;if(mn>w){w=mn;if(f===null)f=a}if(w>=bal)return{out:a,f:f};bal=(bal-w)*(1+g)}return{left:bal,f:f}}
-function wd(){var s=N("rr-wbal"),a=N("rr-wage"),e=N("rr-wend"),w0=N("rr-wamt"),g=N("rr-wr")/100,inf=N("rr-wi")/100,t=N("rr-wt")/100,r=sim(s,a,e,g,inf,w0),lo=0,hi=s,i;
-for(i=0;i<40;i++){var mid=(lo+hi)/2;if(sim(s,a,e,g,inf,mid).out!==undefined)hi=mid;else lo=mid}
-$("rr-wout").textContent=r.out!==undefined?"Runs out around age "+r.out:"Lasts to age "+e;
-$("rr-wsub").textContent=r.out!==undefined?"At this pace, the money would run out before age "+e+".":"About "+M(r.left)+" would be left at age "+e+" (in that year’s dollars).";
-var rows=function(k,v){return '<div style="display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid var(--line)"><span>'+k+'</span><b>'+v+'</b></div>'};
-$("rr-wrows").innerHTML=rows("First year, before tax",M(w0))+rows("First year, after tax (estimate)",M(w0*(1-t))+" ("+M(w0*(1-t)/12)+"/month)")+rows("Most you could start with to reach age "+e,M(lo)+" a year, rising with inflation");
-$("rr-wwarn").textContent=r.f!==null?"RRIF minimum rules force larger withdrawals from age "+r.f+", so you may take out more than planned.":"";
-var x=N("rr-wh"),q=x<=5000?.1:x<=15000?.2:.3;$("rr-whout").textContent=M(x)+" withdrawn at once: "+Math.round(q*100)+"% ("+M(x*q)+") is withheld, so you receive "+M(x*(1-q))+". Your actual tax depends on your total income that year."}
-function show(m){$("rr-p1").hidden=m!==1;$("rr-p2").hidden=m!==2;$("rr-b1").className="btn"+(m===1?" main":"");$("rr-b2").className="btn"+(m===2?" main":"")}
-$("rr-b1").onclick=function(){show(1)};$("rr-b2").onclick=function(){show(2)};
-$("rr-use").onclick=function(){$("rr-wbal").value=C(Math.round(window.rrLast||0));wd()};
-$("rr-in").addEventListener("input",function(e){var el=e.target;if(el.dataset&&el.dataset.m){var b=el.value.slice(0,el.selectionStart).replace(/[^\d]/g,"").length,k=0,n=0;el.value=C(el.value);while(n<el.value.length&&k<b){if(/\d/.test(el.value[n]))k++;n++}try{el.setSelectionRange(n,n)}catch(x){}}save();wd()});save();wd()})();</script>
+
 </body>
 </html>
